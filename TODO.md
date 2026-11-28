@@ -8,8 +8,12 @@ Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
 - [x] Watcher and app code merged 2026-11-28 (CONTEXT.md, "Instructor alerts
       and WGIS cadence"). Version set to 1.9 (34). The watcher half is live
       once the running chain hands over; the app half needs a release.
-- [ ] **Upload and submit 1.9 (34)** once 1.8.3 has left review (only one
-      version can be in review).
+- [x] **1.9 (34) archived and uploaded** 2026-11-28 22:17 UTC (TestFlight).
+- [ ] **Create version 1.9 and submit build 34** once 1.8.3 has left review:
+      App Store Connect answered 409 "You cannot create a new version of the
+      App in the current state" while 1.8.3 was WAITING_FOR_REVIEW. What's
+      New is `ios/AppStore/whatsnew-1.9.txt`, review notes
+      `ios/AppStore/review-notes-1.9.txt`.
 - [ ] On a device with Class Alerts unlocked: add a name, confirm no
       subscription error in the sheet (production must accept the longer
       `ANY categories IN` list), and confirm a name alert arrives.
