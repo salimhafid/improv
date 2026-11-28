@@ -1,18 +1,29 @@
 # TODO.md — open items, watchlist, and likely next steps
 
-Companion to [CONTEXT.md](CONTEXT.md). As of November 24, 2026, Improv
-1.8.1 (31) is live and the Class Alerts in-app purchase is approved.
+Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
+1.8.2 (32) is live, 1.8.3 (33) is waiting for review, and the Class Alerts in-app purchase is approved.
 
 ## Notification taps, instant classes, scrolling (1.8.3)
 
 - [x] Code and tests merged 2026-11-28; details in CONTEXT.md, "2026-11-28
       fix pass". Version set to 1.8.3 (33).
-- [ ] **Archive, upload and submit 1.8.3 (33).** Not done: the Mac this was
-      written on has no signing identity, no Xcode account, no App Store
-      Connect API key and no `PassSigning/pass_cert.pem` / `pass_key.pem`
-      (without the PEMs a build ships with Add to Wallet hidden). Check first
-      whether 1.8.2 (32) was approved: if it is still in review, 1.8.3
-      replaces it.
+- [x] **1.8.3 (33) archived and uploaded** 2026-11-28 19:48 UTC from a Mac
+      with no Xcode account: `xcodebuild` signed and uploaded with an App
+      Store Connect API key (`-authenticationKeyPath/-KeyID/-KeyIssuerID`
+      with `-allowProvisioningUpdates`). The key is "Improv release (Claude
+      Code)", `JKR6582NNZ`, Admin, at
+      `~/.appstoreconnect/private_keys/AuthKey_JKR6582NNZ.p8` on that Mac.
+      1.8.2 (32) was already live, so 1.8.3 is a new version
+      (`d9d98096-92e3-424e-b7c7-6dfe3c0a8988`).
+- [x] **1.8.3 (33) submitted for review** 2026-11-28 at 19:52:07 UTC. App
+      Store Connect reported `WAITING_FOR_REVIEW` for the version and for
+      submission `e3e7c015-76ee-4521-b9c5-704de04b9c12` (build
+      `57c7ab8f-a651-4869-80b7-7c9a8ef740ab`), with automatic release after
+      approval. Next app change must bump the build past 33.
+- [x] **New Wallet pass certificate** `PD58VPH7LF` (expires 2027-12-28) issued
+      with `tools/asc_pass_cert.py`, because the earlier PEMs were not on
+      that Mac; its key was generated there. `W9X9BAT6PU` and `9Q4BX69A2Y`
+      are still valid in the account and were left alone.
 - [ ] Confirm on an iOS 18 phone that tapping a class alert, a ticket
       reminder and a heart reminder no longer crashes (no iOS 18 simulator
       was available).

@@ -167,7 +167,7 @@ talent.py):
   (`ucb.common`) so the Actions log captures what ucbcomedy.com actually
   serves.
 
-## 2026-11-28 fix pass (1.8.3, build 33 — not yet archived)
+## 2026-11-28 fix pass (1.8.3, build 33)
 
 - **Notification taps crashed through iOS 18.** `NotificationRouter` used the
   `async` forms of `willPresent` / `didReceive`. The Swift runtime then calls
