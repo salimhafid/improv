@@ -1,7 +1,7 @@
 # TODO.md — open items, watchlist, and likely next steps
 
 Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
-1.8.2 (32) is live, 1.8.3 (33) is waiting for review, and the Class Alerts in-app purchase is approved.
+1.8.2 (32) is live, 1.9 (34) is waiting for review, and the Class Alerts in-app purchase is approved.
 
 ## Instructor alerts (1.9)
 
@@ -9,11 +9,16 @@ Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
       and WGIS cadence"). Version set to 1.9 (34). The watcher half is live
       once the running chain hands over; the app half needs a release.
 - [x] **1.9 (34) archived and uploaded** 2026-11-28 22:17 UTC (TestFlight).
-- [ ] **Create version 1.9 and submit build 34** once 1.8.3 has left review:
-      App Store Connect answered 409 "You cannot create a new version of the
-      App in the current state" while 1.8.3 was WAITING_FOR_REVIEW. What's
-      New is `ios/AppStore/whatsnew-1.9.txt`, review notes
-      `ios/AppStore/review-notes-1.9.txt`.
+- [x] **1.9 (34) submitted for review** 2026-11-28 at 22:27:42 UTC, replacing
+      1.8.3 (33): the 1.8.3 submission `e3e7c015…` was withdrawn while still
+      waiting for review (the version went to DEVELOPER_REJECTED), the same
+      version record (`d9d98096-92e3-424e-b7c7-6dfe3c0a8988`) was renamed
+      to 1.9 and given build 34 (`32ec8518-2c8c-4002-b8df-cea459b809f7`),
+      and it was submitted as `42bf225a-dbb0-49b6-a951-c822343d0561`
+      (WAITING_FOR_REVIEW, automatic release after approval). App Store
+      Connect refuses a second version while one is in review (409), which
+      is why 1.8.3 was replaced rather than followed. 1.8.3 never shipped;
+      1.9 carries all of its fixes. Next app change must bump past 34.
 - [ ] On a device with Class Alerts unlocked: add a name, confirm no
       subscription error in the sheet (production must accept the longer
       `ANY categories IN` list), and confirm a name alert arrives.
@@ -37,7 +42,7 @@ Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
       Store Connect reported `WAITING_FOR_REVIEW` for the version and for
       submission `e3e7c015-76ee-4521-b9c5-704de04b9c12` (build
       `57c7ab8f-a651-4869-80b7-7c9a8ef740ab`), with automatic release after
-      approval. Next app change must bump the build past 33.
+      approval. Next app change must bump the build past 33. **Withdrawn the same day and replaced by 1.9 (34).**
 - [x] **New Wallet pass certificate** `PD58VPH7LF` (expires 2027-12-28) issued
       with `tools/asc_pass_cert.py`, because the earlier PEMs were not on
       that Mac; its key was generated there. `W9X9BAT6PU` and `9Q4BX69A2Y`
