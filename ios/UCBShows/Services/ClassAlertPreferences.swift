@@ -64,6 +64,9 @@ enum ClassAlertCatalog {
     static func defaultCategories(for school: String) -> Set<String> {
         categoryKeys(for: school).subtracting(coreCategoryKeys)
     }
+
+    /// Every school the watcher scans, in the order the sheet lists them.
+    static var allSchools: [School] { ucbSchools + [bccSchool] + otherSchools }
 }
 
 struct ClassAlertPreferences: Codable, Equatable {
@@ -75,11 +78,60 @@ struct ClassAlertPreferences: Codable, Equatable {
     /// The persisted name stays `ucb` so existing iCloud blobs and older builds
     /// preserve these selections, including BCC's new category subscriptions.
     var categorySelections: [String: Set<String>] = [:]
+    /// Instructor names to alert on at every school, whatever else is
+    /// switched on, as the user typed them. Matching uses `instructorKey`.
+    var instructors: [String] = []
     var version = Self.currentVersion
 
     enum CodingKeys: String, CodingKey {
-        case master, schools, version
+        case master, schools, version, instructors
         case categorySelections = "ucb"
+    }
+
+    /// The prefix of the entries the watcher adds to a record's `categories`
+    /// for its instructors (watcher.py `instructor_tokens`).
+    static let instructorPrefix = "instructor:"
+    static let maxInstructors = 20
+
+    /// A name as the watcher spells it for matching: lower case, accents
+    /// removed, anything but a-z and 0-9 turned into single spaces. Must
+    /// produce the same string as watcher.py `name_key`.
+    static func instructorKey(_ name: String) -> String {
+        let folded = name.lowercased().decomposedStringWithCompatibilityMapping
+        var key = ""
+        for scalar in folded.unicodeScalars {
+            if scalar.properties.generalCategory == .nonspacingMark { continue }
+            if ("a"..."z").contains(scalar) || ("0"..."9").contains(scalar) {
+                key.unicodeScalars.append(scalar)
+            } else if !key.isEmpty, !key.hasSuffix(" ") {
+                key.append(" ")
+            }
+        }
+        return key.trimmingCharacters(in: .whitespaces)
+    }
+
+    /// The `categories` entries the watched names match, sorted. A name
+    /// matches a teacher's full name or any run of whole words in it
+    /// ("Hines", "Will Hines", "Mark David" for Mark David Christenson).
+    var instructorTokens: Set<String> {
+        Set(instructors.map(Self.instructorKey).filter { !$0.isEmpty }.map { Self.instructorPrefix + $0 })
+    }
+
+    /// Add a name. False when it is blank, already watched (by its key) or
+    /// the list is full.
+    @discardableResult
+    mutating func addInstructor(_ name: String) -> Bool {
+        let trimmed = name.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        let key = Self.instructorKey(trimmed)
+        guard !key.isEmpty, instructors.count < Self.maxInstructors,
+              !instructors.contains(where: { Self.instructorKey($0) == key }) else { return false }
+        instructors.append(trimmed)
+        return true
+    }
+
+    mutating func removeInstructor(_ name: String) {
+        let key = Self.instructorKey(name)
+        instructors.removeAll { Self.instructorKey($0) == key }
     }
 
     init() {}
@@ -89,6 +141,7 @@ struct ClassAlertPreferences: Codable, Equatable {
         master = try c.decodeIfPresent(Bool.self, forKey: .master) ?? false
         schools = try c.decodeIfPresent(Set<String>.self, forKey: .schools) ?? []
         categorySelections = try c.decodeIfPresent([String: Set<String>].self, forKey: .categorySelections) ?? [:]
+        instructors = (try? c.decodeIfPresent([String].self, forKey: .instructors)) ?? []
         version = try c.decodeIfPresent(Int.self, forKey: .version) ?? 0
     }
 
@@ -148,6 +201,7 @@ struct ClassAlertPreferences: Codable, Equatable {
     var activeCount: Int {
         guard master else { return 0 }
         return schools.count + categorySelections.filter { !$0.value.isEmpty }.count
+            + (instructorTokens.isEmpty ? 0 : 1)
     }
 
     /// At most one subscription per school, never one per picked category —
@@ -158,7 +212,18 @@ struct ClassAlertPreferences: Codable, Equatable {
         var normalized = self
         normalized.migrateIfNeeded()
         let schoolWide = normalized.schools.map { ClassAlertSubscription(school: $0, categories: nil) }
-        let categorized = normalized.categorySelections
+        // Watched instructors ride in the same list as a school's category
+        // picks, so a class that matches both still fires one subscription
+        // and pushes once. A school-wide subscription already hears every
+        // class. Every other school gets a subscription for the names alone.
+        let names = normalized.instructorTokens
+        var picks = normalized.categorySelections
+        if !names.isEmpty {
+            for school in ClassAlertCatalog.allSchools where !normalized.schools.contains(school.id) {
+                picks[school.id, default: []].formUnion(names)
+            }
+        }
+        let categorized = picks
             .filter { !$0.value.isEmpty }
             .map { ClassAlertSubscription(school: $0.key, categories: $0.value) }
         return (schoolWide + categorized).sorted { $0.id < $1.id }

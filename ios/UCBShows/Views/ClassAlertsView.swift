@@ -19,6 +19,7 @@ struct ClassAlertsView: View {
     /// cleared once used, and when the tap ends without an unlock still on
     /// the way. A pending Ask to Buy keeps it, so the approval still counts.
     @State private var userRequestedUnlock = false
+    @State private var newInstructor = ""
 
     /// What the switches show. Locked reads Off whatever the saved prefs say
     /// (they ride iCloud and are never edited by the paywall), matching the
@@ -88,6 +89,8 @@ struct ClassAlertsView: View {
                     }
                 }
 
+                instructorsSection
+
                 Section {
                     ForEach(ClassAlertCatalog.ucbSchools) { school in
                         categorizedSchoolRow(school)
@@ -122,7 +125,7 @@ struct ClassAlertsView: View {
                 } header: {
                     Text("Other schools")
                 } footer: {
-                    Text("Checked daily — one notification per new class, or a single summary when a school posts many at once. Alerts work even for theaters you don’t have toggled on elsewhere.")
+                    Text("WGIS is checked every few minutes, the others daily. One notification per new class, or a single summary when a school posts many at once. Alerts work even for theaters you don’t have toggled on elsewhere.")
                 }
             }
             .refreshable { await refreshAlerts() }
@@ -155,6 +158,40 @@ struct ClassAlertsView: View {
             }
         }
         .deniedNotificationsAlert(alerts)
+    }
+
+    /// Names to alert on at every school, whatever is switched on below.
+    private var instructorsSection: some View {
+        let enabled = alerts.prefs.master && access.isUnlocked
+        let full = alerts.prefs.instructors.count >= ClassAlertPreferences.maxInstructors
+        return Section {
+            ForEach(alerts.prefs.instructors, id: \.self) { name in
+                Label(name, systemImage: "person.fill")
+            }
+            .onDelete { offsets in
+                for name in offsets.map({ alerts.prefs.instructors[$0] }) { alerts.removeInstructor(name) }
+            }
+            if !full {
+                HStack {
+                    TextField("Add an instructor’s name", text: $newInstructor)
+                        .textInputAutocapitalization(.words)
+                        .autocorrectionDisabled()
+                        .submitLabel(.done)
+                        .onSubmit(addInstructor)
+                    Button("Add", action: addInstructor)
+                        .disabled(ClassAlertPreferences.instructorKey(newInstructor).isEmpty)
+                }
+            }
+        } header: {
+            Text("Instructors")
+        } footer: {
+            Text("Get an alert when anyone you list teaches a newly posted class at any school in any city, even one switched off below. A name matches the full name or any whole word of it, so “Hines” finds Will Hines. Swipe a name to remove it.")
+        }
+        .disabled(!enabled)
+    }
+
+    private func addInstructor() {
+        if alerts.addInstructor(newInstructor) { newInstructor = "" }
     }
 
     /// A connection restored while the app stayed open must be enough to

@@ -5,6 +5,7 @@ private func alertPrefs(_ json: String) -> ClassAlertPreferences {
 }
 
 func runClassAlertPreferenceTests() {
+    runInstructorAlertTests()
     let ucbDefaults: Set<String> = [
         "improv", "improv_electives", "sketch_character", "sketch_electives",
         "musical_improv", "standup", "clowning", "acting", "writing_programs",
@@ -218,4 +219,74 @@ private func runSubscriptionPlanTests(ucbDefaults: Set<String>) {
                "a categorized school with no picks plans no subscription")
     silentNY.master = false
     check(silentNY.subscriptionPlan.isEmpty, "master Off plans no subscriptions")
+}
+
+/// Instructor-name alerts: the key the app and watcher.py must spell alike,
+/// and a plan that never adds a second subscription for a school.
+func runInstructorAlertTests() {
+    // The same pairs are asserted against watcher.name_key in
+    // tests/test_watcher.py (InstructorTokenTests).
+    for (raw, key) in [("Will Hines", "will hines"), ("  Shannon   O'Neill ", "shannon o neill"),
+                       ("José Peña-Ruiz", "jose pena ruiz"), ("Kevin McDonald (KITH)", "kevin mcdonald kith"),
+                       ("", ""), ("—", "")] {
+        checkEqual(ClassAlertPreferences.instructorKey(raw), key, "instructor key for '\(raw)'")
+    }
+
+    var prefs = ClassAlertPreferences()
+    check(prefs.addInstructor("  Will   Hines "), "a name is added")
+    checkEqual(prefs.instructors, ["Will Hines"], "the name is stored trimmed, as typed")
+    check(!prefs.addInstructor("will hines") && !prefs.addInstructor("WILL HINES"), "the same name is not added twice")
+    check(!prefs.addInstructor("   ") && !prefs.addInstructor("—"), "a name with nothing to match is refused")
+    check(prefs.addInstructor("Peña"), "a second name is added")
+    checkEqual(prefs.instructorTokens, ["instructor:will hines", "instructor:pena"], "tokens use the folded key")
+    check(prefs.subscriptionPlan.isEmpty && prefs.activeCount == 0, "names alert nothing while the master switch is Off")
+
+    prefs.master = true
+    checkEqual(prefs.activeCount, 1, "watched names count once toward the bell")
+    let namesOnly = prefs.subscriptionPlan
+    checkEqual(Set(namesOnly.map(\.school)), Set(ClassAlertCatalog.allSchools.map(\.id)),
+               "names alone subscribe at every school")
+    checkEqual(namesOnly.count, ClassAlertCatalog.allSchools.count, "one subscription per school")
+    check(namesOnly.allSatisfy { $0.id.hasPrefix("alert/v3/\($0.school)/") }, "the names use the deployed v3 query shape")
+    checkEqual(ClassAlertTarget.school(fromSubscriptionID: namesOnly.first { $0.school == "wgis_la" }?.id), "wgis_la",
+               "a tap on a name alert still finds its school")
+
+    let hines: [String: Any] = ["school": "wgis_la", "categories": ["all", "instructor:will hines", "instructor:will", "instructor:hines"]]
+    let other: [String: Any] = ["school": "wgis_la", "categories": ["all", "instructor:sarah claspell", "instructor:sarah", "instructor:claspell"]]
+    checkEqual(namesOnly.filter { $0.predicate.evaluate(with: hines) }.count, 1, "a watched teacher's class matches one subscription")
+    check(!namesOnly.contains { $0.predicate.evaluate(with: other) }, "another teacher's class matches none")
+
+    // With a school's categories on, the names join that one subscription.
+    prefs.setCategorizedSchool("ucb_ny", enabled: true)
+    prefs.setSchool("magnet", enabled: true)
+    let mixed = prefs.subscriptionPlan
+    checkEqual(mixed.count, ClassAlertCatalog.allSchools.count, "still one subscription per school")
+    checkEqual(mixed.first { $0.school == "magnet" }?.id, "alert/magnet/all", "a school-wide subscription already hears everyone")
+    let ucb = mixed.first { $0.school == "ucb_ny" }!
+    check(ucb.categories!.contains("improv") && ucb.categories!.contains("instructor:will hines"),
+          "category picks and names share one subscription")
+    let both: [String: Any] = ["school": "ucb_ny", "categories": ["improv", "workshops", "instructor:will hines", "instructor:will", "instructor:hines"]]
+    checkEqual(mixed.filter { $0.predicate.evaluate(with: both) }.count, 1, "a class matching a pick and a name pushes once")
+    let coreByHines: [String: Any] = ["school": "ucb_ny", "categories": ["improv_core", "instructor:will hines", "instructor:will", "instructor:hines"]]
+    check(ucb.predicate.evaluate(with: coreByHines), "a watched teacher's core class alerts even with core unpicked")
+
+    // Removing the names puts the plan back exactly.
+    var without = prefs
+    without.removeInstructor("WILL HINES"); without.removeInstructor("pena")
+    check(without.instructors.isEmpty, "names are removed by key")
+    checkEqual(without.subscriptionPlan.map(\.id).sorted(),
+               ["alert/magnet/all", ClassAlertSubscription(school: "ucb_ny", categories: ClassAlertCatalog.defaultCategories(for: "ucb_ny")).id].sorted(),
+               "without names the plan is the school picks alone")
+
+    // Wire format: old blobs decode with no names; the list round-trips; a
+    // malformed list is ignored rather than failing the whole blob.
+    check(alertPrefs(#"{"master":true,"schools":["magnet"],"version":2}"#).instructors.isEmpty, "an older blob has no names")
+    let data = try! JSONEncoder().encode(prefs)
+    checkEqual(try! JSONDecoder().decode(ClassAlertPreferences.self, from: data), prefs, "names round-trip")
+    let odd = alertPrefs(#"{"master":true,"schools":["magnet"],"instructors":"Will Hines","version":2}"#)
+    check(odd.instructors.isEmpty && odd.schools == ["magnet"], "a malformed names value is ignored")
+
+    var full = ClassAlertPreferences()
+    for n in 0..<ClassAlertPreferences.maxInstructors { check(full.addInstructor("Teacher \(n)x"), "name \(n) fits") }
+    check(!full.addInstructor("One Too Many"), "the list is capped")
 }

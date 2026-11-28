@@ -194,7 +194,8 @@ talent.py):
   yet); the list catches up behind it.
 - **WGIS** classes refresh hourly in the feed like UCB (`_CLASS_INTERVALS`;
   the daily cadence left "sold out" up to a day stale), and the watcher scans
-  WGIS every 15 minutes instead of every 20 hours (`_FAST_SCAN_HOURS`). The
+  WGIS far more often than every 20 hours (`_FAST_SCAN_HOURS`; every
+  iteration since later that day). The
   class pages no longer have section headings, so every WGIS `level` is the
   placeholder "Classes"; the watcher leaves it out of the push body
   (`_GENERIC_LEVELS`). Courses already underway are listed with their past
@@ -214,6 +215,41 @@ talent.py):
   gone the next time the app is terminated. Remembered logins still end when
   UCB's cookie does (WordPress's default is 14 days). Not exercised with a
   real UCB account.
+
+## Instructor alerts and WGIS cadence (2026-11-28, app 1.9 build 34 — not uploaded)
+
+- **Instructor alerts.** The Class Alerts sheet has an Instructors list
+  (`ClassAlertPreferences.instructors`, wire key `instructors`, up to 20
+  names, synced with the rest of `classAlertPrefs`). A watched name alerts
+  on a newly posted class at ANY school, whatever else is switched on.
+- **No new CloudKit field or query shape.** The production record schema is
+  fixed, so the watcher appends instructor entries to the record's existing
+  `categories` list, after the subject categories (`category` is still the
+  first): `watcher.instructor_tokens` emits `instructor:<key>` for each
+  teacher's full name and every run of whole words in it ("instructor:will
+  hines", "instructor:will", "instructor:hines"), splitting "A and B" /
+  "A, B" / "A & B" and skipping placeholders (Teacher TBD, Staff…).
+  `watcher.name_key` and the app's `ClassAlertPreferences.instructorKey`
+  must spell a name identically (lower case, accents removed, anything but
+  a-z/0-9 a single space); both test suites assert the same pairs.
+- **One subscription per school, still.** `subscriptionPlan` adds the
+  watched names' tokens to each school's v3 list (`school == X AND ANY
+  categories IN picks ∪ names`), so a class matching a pick and a name
+  pushes once. A school that is switched off gets a v3 subscription for
+  the names alone; a school-wide `alert/<school>/all` subscription is left
+  as it is. With names set there is a subscription at every school (11).
+  Older app versions ignore the extra `categories` entries.
+- **Limits.** A name matches whole words only ("Hin" does not find Hines).
+  UCB often posts a section as "Teacher TBD" and names the teacher later:
+  that is not a new class, so nothing alerts. A summary record (more than 5
+  new classes at once) carries its classes' teachers (first 150 entries),
+  so a watcher hears the summary, whose body may not name their teacher.
+  A device still on an older version that edits alert settings re-saves
+  the synced prefs without the names. Not yet observed on a device:
+  production accepting the larger v3 lists, and a name alert arriving.
+- **WGIS is scanned on every watcher iteration**, like UCB
+  (`_FAST_SCAN_HOURS` = 0 for `wgis_ny` / `wgis_la`: 2 requests per ~2
+  minutes), and refreshed hourly in the feed, like UCB.
 
 ## Sources (id · method · the quirks that matter)
 
@@ -255,7 +291,7 @@ turn those into APNs pushes on their registered devices.
   iteration runs `python watcher.py --ucb` first, delivering and persisting
   UCB alerts before `python watcher.py --all-if-stale 20`: the UCB registration catalog
   is checked every iteration. Each other school has its own 20-hour interval
-  (WGIS: 15 minutes).
+  (WGIS: every iteration).
   Failed schools keep their known IDs and retry after an hour. Concurrency group
   `class-watch-chain` for the chain; one-shot modes (including diagnostics) get
   a per-run group so they are not cancelled by the chain's self-dispatch.

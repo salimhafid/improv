@@ -173,7 +173,9 @@ class CategoryScanTests(unittest.TestCase):
                          "a status bucket is not a class type")
         self.assertEqual(alerts["wgis_la/1900"]["pushBody"], "Drop Ins", "a type equal to the title is dropped")
         self.assertEqual(alerts["magnet/12061"]["pushTitle"], "New class at Magnet Theater")
-        self.assertTrue(all(a["categories"] == ["all"] and a["category"] == "all" for a in alerts.values()))
+        self.assertTrue(all(a["category"] == "all" and a["categories"][0] == "all"
+                            and all(c.startswith("instructor:") for c in a["categories"][1:])
+                            for a in alerts.values()))
 
 
 class ListingUrlScanTests(unittest.TestCase):
@@ -366,6 +368,51 @@ class FloodCapTests(unittest.TestCase):
         self.assertGreater(len(ids) + 1 + len(items[len(kept)]["feed_id"]), 900, "the next id did not fit")
         self.assertEqual(compose_summary("io_chicago", items)["count"], 40)
 
+class InstructorTokenTests(unittest.TestCase):
+    def test_name_key_matches_the_apps_spelling(self):
+        # The same pairs are asserted against the app's instructorKey in
+        # tests/ios/ClassAlertPreferenceTests.swift.
+        for raw, key in (("Will Hines", "will hines"), ("  Shannon   O'Neill ", "shannon o neill"),
+                         ("José Peña-Ruiz", "jose pena ruiz"), ("Kevin McDonald (KITH)", "kevin mcdonald kith"),
+                         ("", ""), ("—", "")):
+            self.assertEqual(watcher.name_key(raw), key, raw)
+        self.assertEqual(watcher.name_key(None), "")
+
+    def test_tokens_cover_the_full_name_and_every_run_of_words(self):
+        self.assertEqual(watcher.instructor_tokens("Mark David Christenson"),
+                         ["instructor:mark david christenson", "instructor:mark david",
+                          "instructor:david christenson", "instructor:mark", "instructor:david",
+                          "instructor:christenson"])
+
+    def test_several_teachers_and_placeholders(self):
+        self.assertEqual(watcher.instructor_tokens("Will Hines and Sarah Claspell"),
+                         ["instructor:will hines", "instructor:will", "instructor:hines",
+                          "instructor:sarah claspell", "instructor:sarah", "instructor:claspell"])
+        self.assertEqual(watcher.instructor_tokens("Andy, Sandy & Mandy"),
+                         ["instructor:andy", "instructor:sandy", "instructor:mandy"])
+        for placeholder in ("Teacher TBD", "TBA", "Staff", "", None, 7):
+            self.assertEqual(watcher.instructor_tokens(placeholder), [], placeholder)
+
+    def test_records_carry_the_tokens_after_their_categories(self):
+        item = {"id": "wgis_la/1", "title": "Regifting", "categories": ["all"], "instructor": "Will Hines"}
+        record = watcher.compose("wgis_la", item)
+        self.assertEqual(record["category"], "all")
+        self.assertEqual(record["categories"], ["all", "instructor:will hines", "instructor:will", "instructor:hines"])
+        self.assertEqual(item["categories"], ["all"], "the scanned item is not modified")
+        core = watcher.compose("ucb_ny", {"id": "1", "title": "Improv 101", "categories": ["improv_core"],
+                                           "instructor": "Teacher TBD"})
+        self.assertEqual(core["categories"], ["improv_core"])
+
+    def test_a_summary_lists_each_teacher_once(self):
+        items = [{"id": f"x/{n}", "title": f"Class {n}", "categories": ["all"], "instructor": who}
+                 for n, who in enumerate(["Will Hines", "Will Hines", "Sarah Claspell", "", "Teacher TBD", "Jo"])]
+        record = watcher.compose_summary("wgis_la", items)
+        self.assertEqual(record["category"], "all")
+        self.assertEqual(record["categories"],
+                         ["all", "instructor:will hines", "instructor:will", "instructor:hines",
+                          "instructor:sarah claspell", "instructor:sarah", "instructor:claspell", "instructor:jo"])
+
+
 class OthersStaleTests(unittest.TestCase):
     def setUp(self):
         stub = patch("sources.CLASS_SOURCES", [{"id": "ucb_ny"}, {"id": "magnet"}, {"id": "second_city"}])
@@ -391,7 +438,7 @@ class OthersStaleTests(unittest.TestCase):
                 "magnet": {"ids": [], "updated": ts},
                 "second_city": {"ids": [], "updated": ts}}
 
-    def test_wgis_is_scanned_every_fifteen_minutes(self):
+    def test_wgis_is_scanned_on_every_iteration_like_ucb(self):
         from datetime import datetime, timedelta, timezone
 
         def ago(hours):
@@ -399,15 +446,11 @@ class OthersStaleTests(unittest.TestCase):
 
         sources = [{"id": "magnet"}, {"id": "wgis_la"}, {"id": "wgis_ny"}]
         with patch("sources.CLASS_SOURCES", sources):
-            state = {sid: {"ids": [], "updated": ago(0.5)} for sid in ("magnet", "wgis_la", "wgis_ny")}
+            state = {sid: {"ids": [], "updated": ago(0.01)} for sid in ("magnet", "wgis_la", "wgis_ny")}
             self.assertEqual(watcher.due_other_schools(state, 20), {"wgis_la", "wgis_ny"})
-            state["wgis_ny"]["updated"] = ago(0.1)
-            self.assertEqual(watcher.due_other_schools(state, 20), {"wgis_la"})
-            # A failed WGIS scan waits its own interval, not the hour the daily schools wait.
-            state["_failed_other_scans"] = {"wgis_la": ago(0.1)}
-            self.assertEqual(watcher.due_other_schools(state, 20), set())
-            state["_failed_other_scans"] = {"wgis_la": ago(0.3)}
-            self.assertEqual(watcher.due_other_schools(state, 20), {"wgis_la"})
+            # A failed WGIS scan is retried on the next iteration too.
+            state["_failed_other_scans"] = {"wgis_la": ago(0.01)}
+            self.assertEqual(watcher.due_other_schools(state, 20), {"wgis_la", "wgis_ny"})
 
     def test_generic_wgis_heading_is_not_a_class_type(self):
         rows = [{"id": "wgis_la/1", "title": "Regifting", "level": "Classes", "instructor": "Will Hines"},
@@ -448,7 +491,7 @@ class ComposeTests(unittest.TestCase):
                                     instructor="Monika Smith", when="2026-12-01"))
         self.assertEqual(a, {
             "school": "ucb_la", "category": "sketch_electives",
-            "categories": ["sketch_electives", "featured_programs"], "count": 1,
+            "categories": ["sketch_electives", "featured_programs", "instructor:monika smith", "instructor:monika", "instructor:smith"], "count": 1,
             "pushTitle": "New class at UCB Los Angeles",
             "pushBody": "Sketch Lab\nMonika Smith\nSketch Electives",
             "classIDs": "ucb_la/41719", "url": "",

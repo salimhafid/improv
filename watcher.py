@@ -152,10 +152,9 @@ CATEGORY_LABEL = {
 }
 
 _UCB_SCHOOLS = {"ucb_ny", "ucb_la", "ucb_online"}
-# Non-UCB schools the chain scans more often than its daily default: WGIS's
-# listing is one small static page per city, so a new workshop is alerted
-# within minutes rather than up to a day later.
-_FAST_SCAN_HOURS = {"wgis_ny": 0.25, "wgis_la": 0.25}
+# Non-UCB schools the chain scans on every iteration, like UCB, instead of
+# daily: WGIS's listing is one small static page per city.
+_FAST_SCAN_HOURS = {"wgis_ny": 0, "wgis_la": 0}
 # Adapter `level` values that are a page heading or a status, not a class type.
 _GENERIC_LEVELS = {"currently running", "classes"}
 _CORE_LEVELS = {
@@ -449,6 +448,46 @@ def diff_and_alert(scanned: dict[str, dict[str, dict]], state: dict, per_categor
     return alerts
 
 
+INSTRUCTOR_PREFIX = "instructor:"
+_NAME_SPLIT = re.compile(r"\s*(?:,|&|/|\+|\band\b|\bwith\b)\s*", re.I)
+_NO_INSTRUCTOR = {"teacher tbd", "tbd", "tba", "staff", "instructor tbd", "instructor tba",
+                  "instructor to be announced", "to be announced", "various", "ucbclasses"}
+_MAX_NAME_WORDS = 5
+_MAX_INSTRUCTOR_TOKENS = 150
+
+
+def name_key(text) -> str:
+    """A name as the app and the watcher both spell it for matching: lower
+    case, accents removed, anything but a-z and 0-9 turned into single spaces
+    ("Søren O'Neill-Peña" -> "s ren o neill pena"). The app's
+    ClassAlertPreferences.instructorKey must produce the same string."""
+    if not isinstance(text, str):
+        return ""
+    folded = "".join(ch for ch in unicodedata.normalize("NFKD", text.lower())
+                     if not unicodedata.combining(ch))
+    return re.sub(r"[^a-z0-9]+", " ", folded).strip()
+
+
+def instructor_tokens(instructor) -> list[str]:
+    """What an instructor alert can match, as entries for the record's
+    `categories` list: each teacher's full name and every run of whole words
+    in it ("instructor:will hines", "instructor:will", "instructor:hines").
+    A device watching "Hines" subscribes to `ANY categories IN
+    ["instructor:hines"]`, the query shape its school subscriptions already
+    use, so no new CloudKit field or subscription type is needed. Placeholder
+    names ("Teacher TBD") yield nothing."""
+    tokens: list[str] = []
+    for name in _NAME_SPLIT.split(instructor if isinstance(instructor, str) else ""):
+        key = name_key(name)
+        if not key or key in _NO_INSTRUCTOR:
+            continue
+        words = key.split()[:_MAX_NAME_WORDS]
+        for size in range(len(words), 0, -1):
+            for start in range(len(words) - size + 1):
+                tokens.append(INSTRUCTOR_PREFIX + " ".join(words[start:start + size]))
+    return list(dict.fromkeys(tokens))
+
+
 def compose(school: str, item: dict) -> dict:
     """One class's alert payload (count 1). `categories` is every category
     the class carries, so one subscription matching any picked category fires
@@ -457,7 +496,9 @@ def compose(school: str, item: dict) -> dict:
     is its listing on the school's site, for a tap that arrives before the
     class is in the app's feed ("" when unknown)."""
     name = DISPLAY.get(school, school)
-    categories = item["categories"]
+    # Subject categories first (`category` stays the primary one), then the
+    # instructor entries that name-based alerts match.
+    categories = item["categories"] + instructor_tokens(item.get("instructor"))
     return {
         "school": school, "category": categories[0], "categories": categories,
         "count": 1, "pushTitle": f"New class at {name}", "pushBody": _class_body(item),
@@ -473,6 +514,10 @@ def compose_summary(school: str, items: list[dict]) -> dict:
     It has no single listing, so its url is empty."""
     name = DISPLAY.get(school, school)
     categories = list(dict.fromkeys(c for i in items for c in i["categories"]))
+    # Someone watching an instructor hears the summary too. Bounded, so a
+    # whole term's drop can't grow the record without limit.
+    teachers = list(dict.fromkeys(t for i in items for t in instructor_tokens(i.get("instructor"))))
+    categories += teachers[:_MAX_INSTRUCTOR_TOKENS]
     return {
         "school": school, "category": categories[0], "categories": categories,
         "count": len(items), "pushTitle": f"{len(items)} new classes at {name}",

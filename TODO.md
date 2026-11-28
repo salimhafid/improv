@@ -3,6 +3,20 @@
 Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
 1.8.2 (32) is live, 1.8.3 (33) is waiting for review, and the Class Alerts in-app purchase is approved.
 
+## Instructor alerts (1.9)
+
+- [x] Watcher and app code merged 2026-11-28 (CONTEXT.md, "Instructor alerts
+      and WGIS cadence"). Version set to 1.9 (34). The watcher half is live
+      once the running chain hands over; the app half needs a release.
+- [ ] **Upload and submit 1.9 (34)** once 1.8.3 has left review (only one
+      version can be in review).
+- [ ] On a device with Class Alerts unlocked: add a name, confirm no
+      subscription error in the sheet (production must accept the longer
+      `ANY categories IN` list), and confirm a name alert arrives.
+- [x] The iOS 18 notification-tap crash was reproduced on an iOS 18.6
+      simulator with the pre-fix build (UIKit main-thread assertion from
+      `NotificationRouter.didReceive`) and is gone with the fix.
+
 ## Notification taps, instant classes, scrolling (1.8.3)
 
 - [x] Code and tests merged 2026-11-28; details in CONTEXT.md, "2026-11-28
@@ -24,9 +38,6 @@ Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
       with `tools/asc_pass_cert.py`, because the earlier PEMs were not on
       that Mac; its key was generated there. `W9X9BAT6PU` and `9Q4BX69A2Y`
       are still valid in the account and were left alone.
-- [ ] Confirm on an iOS 18 phone that tapping a class alert, a ticket
-      reminder and a heart reminder no longer crashes (no iOS 18 simulator
-      was available).
 - [ ] Confirm with a real UCB account that a login made from a class or show
       page survives force-quitting the app.
 

@@ -73,7 +73,7 @@ class UcbCatalogTests(unittest.TestCase):
         self.assertEqual(len(alerts), 1)
         alert = alerts[0]
         self.assertEqual((alert['classIDs'], alert['url']), (online['id'], online['url']))
-        self.assertEqual(alert['categories'], ["improv_electives", "featured_programs", "workshops"])
+        self.assertEqual(alert['categories'], ["improv_electives", "featured_programs", "workshops", "instructor:sam"])
         self.assertEqual(alert['pushBody'], "Performance Lab\nSam\nPerformance workshop")
         self.assertEqual(watcher.diff_and_alert(scanned, state, per_category=True), [])
         self.fetch.assert_called_once()

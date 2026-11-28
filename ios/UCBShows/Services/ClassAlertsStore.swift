@@ -259,6 +259,21 @@ final class ClassAlertsStore {
         persistAndSync()
     }
 
+    /// Watch an instructor's name at every school. False when nothing was
+    /// added (blank, a duplicate, the list is full, or alerts are locked).
+    @discardableResult
+    func addInstructor(_ name: String) -> Bool {
+        guard !isLocked, prefs.addInstructor(name) else { return false }
+        Task { await promptIfAlreadyDenied() }
+        persistAndSync()
+        return true
+    }
+
+    func removeInstructor(_ name: String) {
+        prefs.removeInstructor(name)
+        persistAndSync()
+    }
+
     /// A key present means the school is on; the set says which categories.
     /// On-with-no-categories is a legal (silent) state, so
     /// unchecking the last category can't yank the school toggle out from under
