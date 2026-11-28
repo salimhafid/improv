@@ -3,6 +3,22 @@
 Companion to [CONTEXT.md](CONTEXT.md). As of November 24, 2026, Improv
 1.8.1 (31) is live and the Class Alerts in-app purchase is approved.
 
+## Notification taps, instant classes, scrolling (1.8.3)
+
+- [x] Code and tests merged 2026-11-28; details in CONTEXT.md, "2026-11-28
+      fix pass". Version set to 1.8.3 (33).
+- [ ] **Archive, upload and submit 1.8.3 (33).** Not done: the Mac this was
+      written on has no signing identity, no Xcode account, no App Store
+      Connect API key and no `PassSigning/pass_cert.pem` / `pass_key.pem`
+      (without the PEMs a build ships with Add to Wallet hidden). Check first
+      whether 1.8.2 (32) was approved: if it is still in review, 1.8.3
+      replaces it.
+- [ ] Confirm on an iOS 18 phone that tapping a class alert, a ticket
+      reminder and a heart reminder no longer crashes (no iOS 18 simulator
+      was available).
+- [ ] Confirm with a real UCB account that a login made from a class or show
+      page survives force-quitting the app.
+
 ## UCB sign-in (1.8.2)
 
 - [x] Verified that UCB checkout and the student wallet share their session,

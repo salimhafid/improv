@@ -30,6 +30,9 @@ struct ClassesView: View {
     /// than part of the target so a tab switch — which cancels the lookup and
     /// restarts it on return — resumes the same budget instead of a new one.
     @State private var pendingAlert: PendingAlert?
+    /// A school whose folder was just opened from outside the list (an alert
+    /// tap); the list scrolls it into view and clears this.
+    @State private var revealedSchool: String?
 
     private enum ActiveSheet: Identifiable {
         /// The Class Alerts settings (the bell).
@@ -170,7 +173,95 @@ struct ClassesView: View {
 
     // MARK: List
 
+    /// Scroll anchors for the two kinds of header (see `keepInView`).
+    private static func schoolAnchor(_ id: String) -> String { "school-header/\(id)" }
+    private static func subjectAnchor(_ id: String) -> String { "subject-header/\(id)" }
+
+    /// After a header is tapped, bring it to the top of the list so what it
+    /// opened is on screen. Opening a school closes the one that was open, and
+    /// when that one sat above, everything below it jumps up by its height:
+    /// the tapped header used to end up far off the top, with the user left
+    /// looking at whatever had been further down. On the next main-queue
+    /// turn, so the target is the layout after the change, not before it.
+    private func keepInView(_ anchor: String, with proxy: ScrollViewProxy) {
+        DispatchQueue.main.async {
+            withAnimation(.snappy(duration: 0.25)) {
+                proxy.scrollTo(anchor, anchor: .top)
+            }
+        }
+    }
+
+    /// A tap on a school's header. Held open by a search, a tap has nothing
+    /// to show and must not silently change the remembered pick.
+    private func toggleSchool(_ id: String, with proxy: ScrollViewProxy) {
+        guard !searching else { return }
+        withAnimation(.snappy(duration: 0.25)) {
+            expandedSchool = expandedSchool == id ? nil : id
+        }
+        keepInView(Self.schoolAnchor(id), with: proxy)
+    }
+
+    /// A tap on a subject's header inside an open school.
+    private func toggleSubject(_ id: String, with proxy: ScrollViewProxy) {
+        guard !searching else { return }
+        withAnimation(.snappy(duration: 0.2)) {
+            if expandedSubjects.contains(id) {
+                expandedSubjects.remove(id)
+            } else {
+                expandedSubjects.insert(id)
+            }
+        }
+        keepInView(Self.subjectAnchor(id), with: proxy)
+    }
+
+    #if DEBUG
+    /// Replays header taps without touch input, for simulator checks of the
+    /// expand/collapse scrolling. `UITEST_CLASSES_STEPS` is a ";"-separated
+    /// list run 1.5 s apart once the feed is in: `school:<id>` and
+    /// `subject:<school>/<title>` tap that header, `subjects:<school>` taps
+    /// every subject header of a school, and `bottom:<school>` scrolls so
+    /// that school's header sits at the bottom edge, as a finger would
+    /// before tapping it.
+    private func runDebugSteps(with proxy: ScrollViewProxy) async {
+        guard let steps = ProcessInfo.processInfo.environment["UITEST_CLASSES_STEPS"] else { return }
+        while store.allClasses.isEmpty {
+            try? await Task.sleep(for: .milliseconds(300))
+            if Task.isCancelled { return }
+        }
+        for step in steps.split(separator: ";") {
+            try? await Task.sleep(for: .milliseconds(1500))
+            if Task.isCancelled { return }
+            let parts = step.split(separator: ":", maxSplits: 1).map(String.init)
+            guard parts.count == 2 else { continue }
+            switch parts[0] {
+            case "school": toggleSchool(parts[1], with: proxy)
+            case "subject": toggleSubject(parts[1], with: proxy)
+            case "subjects":
+                for group in openableFolder(parts[1])?.subjects ?? [] { toggleSubject(group.id, with: proxy) }
+            case "bottom": proxy.scrollTo(Self.schoolAnchor(parts[1]), anchor: .bottom)
+            default: break
+            }
+        }
+    }
+    #endif
+
     private func list(_ layout: SchoolFolderLayout) -> some View {
+        ScrollViewReader { proxy in
+            listContent(layout, proxy: proxy)
+                #if DEBUG
+                .task { await runDebugSteps(with: proxy) }
+                #endif
+                // A tapped alert opens its school's folder from outside the
+                // list; bring that folder up too.
+                .onChange(of: revealedSchool) { _, school in
+                    guard let school else { return }
+                    revealedSchool = nil
+                    keepInView(Self.schoolAnchor(school), with: proxy)
+                }
+        }
+    }
+
+    private func listContent(_ layout: SchoolFolderLayout, proxy: ScrollViewProxy) -> some View {
         ScrollView {
             LazyVStack(spacing: 0) {
                 if store.phase == .offline {
@@ -179,7 +270,7 @@ struct ClassesView: View {
                 }
 
                 ForEach(layout.selected) { folder in
-                    schoolCard(folder)
+                    schoolCard(folder, proxy: proxy)
                 }
 
                 if let updated = store.updatedLabel, store.phase != .offline {
@@ -206,7 +297,7 @@ struct ClassesView: View {
     // MARK: School Card
 
     @ViewBuilder
-    private func schoolCard(_ folder: SchoolFolder) -> some View {
+    private func schoolCard(_ folder: SchoolFolder, proxy: ScrollViewProxy) -> some View {
         let isOpen = searching || expandedSchool == folder.id
         VStack(spacing: 0) {
             if folder.subjects.isEmpty {
@@ -217,16 +308,12 @@ struct ClassesView: View {
                            trailing: folder.sourceNotice == nil ? "No classes listed" : nil, chevron: false)
             } else {
                 Button {
-                    // Held open by the search: a tap has nothing to show and
-                    // must not silently change the remembered pick.
-                    guard !searching else { return }
-                    withAnimation(.snappy(duration: 0.25)) {
-                        expandedSchool = isOpen ? nil : folder.id
-                    }
+                    toggleSchool(folder.id, with: proxy)
                 } label: {
                     cardHeader(folder, isOpen: isOpen, trailing: "\(folder.count)", chevron: true)
                 }
                 .buttonStyle(.plain)
+                .id(Self.schoolAnchor(folder.id))
                 .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
                 // Keyed on the user's own pick, not `isOpen`: a search
                 // holding every card open must not fire a haptic per card.
@@ -234,7 +321,7 @@ struct ClassesView: View {
 
                 if isOpen {
                     ForEach(folder.subjects) { group in
-                        subjectSection(group)
+                        subjectSection(group, proxy: proxy)
                     }
                 }
             }
@@ -280,19 +367,12 @@ struct ClassesView: View {
 
     // MARK: Subject Sub-section
 
-    private func subjectSection(_ group: SubjectGroup) -> some View {
+    private func subjectSection(_ group: SubjectGroup, proxy: ScrollViewProxy) -> some View {
         let isOpen = searching || expandedSubjects.contains(group.id)
         return VStack(spacing: 0) {
             Divider().padding(.leading, 14)
             Button {
-                guard !searching else { return }   // same as the card header above
-                withAnimation(.snappy(duration: 0.2)) {
-                    if isOpen {
-                        expandedSubjects.remove(group.id)
-                    } else {
-                        expandedSubjects.insert(group.id)
-                    }
-                }
+                toggleSubject(group.id, with: proxy)
             } label: {
                 HStack(spacing: 8) {
                     Text(group.title)
@@ -313,6 +393,7 @@ struct ClassesView: View {
             }
             .buttonStyle(.plain)
             .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
+            .id(Self.subjectAnchor(group.id))
 
             if isOpen {
                 // Iterating the array directly, not `Array(enumerated())`: that
@@ -387,7 +468,7 @@ struct ClassesView: View {
             return
         }
         // Our copy predates the class; the published feed may not.
-        await store.refresh(force: true)
+        await store.refresh(uncached: true)
         guard isCurrent(target) else { return }
         if let item = store.item(for: target) { open(item, for: target); return }
 
@@ -412,7 +493,7 @@ struct ClassesView: View {
             try? await Task.sleep(for: Self.pendingPollInterval)
             guard isCurrent(target) else { return }
             guard Date() < deadline else { break }
-            await store.refresh(force: true)
+            await store.refresh(uncached: true)
             guard isCurrent(target) else { return }
             guard Date() < deadline else { break }
             if let item = store.item(for: target) { open(item, for: target); return }
@@ -459,6 +540,15 @@ struct ClassesView: View {
         revealFolder(target.school)
         if !path.isEmpty { path = NavigationPath() }
         sheet = .listing(WebLink(url: url))
+        // The publish that follows an alert lands within a minute: have the
+        // class in the list by the time the listing page is closed.
+        Task {
+            for delay in [20, 40] {
+                try? await Task.sleep(for: .seconds(delay))
+                await store.refresh(uncached: true)
+                if store.item(for: target) != nil { break }
+            }
+        }
         if pendingAlert != nil {
             withAnimation(.snappy(duration: 0.25)) { pendingAlert = nil }
         }
@@ -469,6 +559,7 @@ struct ClassesView: View {
     private func revealFolder(_ school: String?) {
         guard let school, let folder = openableFolder(school) else { return }
         withAnimation(.snappy(duration: 0.25)) { expandedSchool = folder.id }
+        revealedSchool = folder.id
     }
 
     /// `school`'s folder in the layout on screen, if it has anything to open.

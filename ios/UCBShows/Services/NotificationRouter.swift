@@ -48,35 +48,76 @@ final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
     /// Refresh the class list on receipt without interrupting the current screen.
     @MainActor var onForegroundClassAlert: (@MainActor () -> Void)?
 
+    // Both delegate methods are the completion-handler form on purpose. With
+    // the `async` form the Swift runtime calls UIKit's completion handler
+    // from a background thread once the method returns, and through iOS 18
+    // UIKit asserts there ("Call must be made on main thread") — the app
+    // crashed when a notification was tapped. Here the handler is always
+    // called on the main thread, after the tap has been routed.
+
     func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                willPresent notification: UNNotification) async
-        -> UNNotificationPresentationOptions {
-        if notification.request.content.userInfo["ck"] != nil {
-            await MainActor.run { onForegroundClassAlert?() }
+                                willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler:
+                                    @escaping (UNNotificationPresentationOptions) -> Void) {
+        let isClassAlert = notification.request.content.userInfo["ck"] != nil
+        Self.onMain {
+            if isClassAlert { self.onForegroundClassAlert?() }
+            // Still surface it if the app is foregrounded — and keep it in
+            // Notification Center, so a banner missed mid-scroll isn't gone.
+            completionHandler([.banner, .list, .sound])
         }
-        // Still surface it if the app is foregrounded — and keep it in
-        // Notification Center, so a banner missed mid-scroll isn't gone.
-        return [.banner, .list, .sound]
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter,
-                                didReceive response: UNNotificationResponse) async {
-        let userInfo = response.notification.request.content.userInfo
-        if let id = userInfo["ticketID"] as? String {
-            await MainActor.run {
-                if let onOpen { onOpen(id) } else { pending = id }
+                                didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        let route = Route(userInfo: response.notification.request.content.userInfo)
+        Self.onMain {
+            self.deliver(route)
+            completionHandler()
+        }
+    }
+
+    /// What a tapped notification asks for, read off its payload before the
+    /// hop to the main thread (the payload dictionary is not Sendable).
+    enum Route: Equatable {
+        case ticket(String), show(String), classAlert(ClassAlertTap), none
+
+        init(userInfo: [AnyHashable: Any]) {
+            if let id = userInfo["ticketID"] as? String {
+                self = .ticket(id)
+            } else if let id = userInfo["showID"] as? String {
+                self = .show(id)
+            } else if userInfo["ck"] != nil {
+                let query = CKNotification(fromRemoteNotificationDictionary: userInfo) as? CKQueryNotification
+                self = .classAlert(ClassAlertTap(recordName: query?.recordID?.recordName,
+                                                 subscriptionID: query?.subscriptionID))
+            } else {
+                self = .none
             }
-        } else if let id = userInfo["showID"] as? String {
-            await MainActor.run {
-                if let onOpenShow { onOpenShow(id) } else { pendingShow = id }
-            }
-        } else if userInfo["ck"] != nil {
-            let query = CKNotification(fromRemoteNotificationDictionary: userInfo) as? CKQueryNotification
-            let tap = ClassAlertTap(recordName: query?.recordID?.recordName,
-                                    subscriptionID: query?.subscriptionID)
-            await MainActor.run {
-                if let onClassAlert { onClassAlert(tap) } else { pendingClassAlert = tap }
-            }
+        }
+    }
+
+    @MainActor private func deliver(_ route: Route) {
+        switch route {
+        case .ticket(let id):
+            if let onOpen { onOpen(id) } else { pending = id }
+        case .show(let id):
+            if let onOpenShow { onOpenShow(id) } else { pendingShow = id }
+        case .classAlert(let tap):
+            if let onClassAlert { onClassAlert(tap) } else { pendingClassAlert = tap }
+        case .none:
+            break
+        }
+    }
+
+    /// Run on the main thread: at once when already there (the system
+    /// normally delivers on it), otherwise on the next main-queue turn.
+    static func onMain(_ work: @escaping @MainActor () -> Void) {
+        if Thread.isMainThread {
+            MainActor.assumeIsolated(work)
+        } else {
+            DispatchQueue.main.async { MainActor.assumeIsolated(work) }
         }
     }
 

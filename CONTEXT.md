@@ -88,7 +88,7 @@ preserving the saved listings.
 Key pipeline behaviors (aggregation.py shared loop + scraper.py / classes.py /
 talent.py):
 - **Per-source cadence**: `_SCRAPE_INTERVALS` — UCB New York and Los Angeles hourly, every other
-  show source 24h (`scraper.py`); UCB class availability refreshes hourly and other class sources daily (`classes.py`),
+  show source 24h (`scraper.py`); UCB and WGIS class availability refreshes hourly and other class sources daily (`classes.py`),
   except that a source at which the class watcher has detected new classes
   since its last scrape is forced due (see "Feed refresh after a detection");
   each talent group daily (`talent.py`). All with a 30-minute early-tick
@@ -167,6 +167,54 @@ talent.py):
   (`ucb.common`) so the Actions log captures what ucbcomedy.com actually
   serves.
 
+## 2026-11-28 fix pass (1.8.3, build 33 — not yet archived)
+
+- **Notification taps crashed through iOS 18.** `NotificationRouter` used the
+  `async` forms of `willPresent` / `didReceive`. The Swift runtime then calls
+  UIKit's completion handler from a background thread, and UIKit asserts
+  ("Call must be made on main thread"). Both are now the completion-handler
+  forms and always answer on the main thread (`NotificationRouter.onMain`);
+  the payload is reduced to a `Route` before the hop. Covered by
+  `tests/ios/NotificationRouterTests.swift`. **Not reproduced on iOS 18**:
+  Xcode 27.2 offers no iOS 18 simulator runtime, so this was checked on an
+  iPhone 13 mini simulator running iOS 27.0 only. Confirm on an iOS 18 phone.
+- **A new class reaches the app without the CDN's 5-minute wait.** The feed
+  commit lands about 20 s after a detection (measured 2026-11-28: detected
+  06:23:02Z, committed 06:23:20Z), but raw.githubusercontent.com serves each
+  file for `max-age=300` and ignores cache busters. `FeedService` now has an
+  `uncachedFeed` address for classes — GitHub's contents API with
+  `Accept: application/vnd.github.raw`, which reads the branch itself — used
+  by alert taps, by a push received while the app is open (now, +30 s,
+  +90 s), and by the foreground/5-minute class refresh once a list is on
+  screen. It revalidates by ETag (a 304 costs nothing against the API's
+  60-requests-per-hour-per-IP limit) and falls back to the CDN on any failure.
+  `ClassesStore.apply` ignores a payload older than the one shown, so a
+  stale CDN answer can't take the new class away again. A tap in the first
+  ~20 s still opens the class's listing page (the feed has not been committed
+  yet); the list catches up behind it.
+- **WGIS** classes refresh hourly in the feed like UCB (`_CLASS_INTERVALS`;
+  the daily cadence left "sold out" up to a day stale), and the watcher scans
+  WGIS every 15 minutes instead of every 20 hours (`_FAST_SCAN_HOURS`). The
+  class pages no longer have section headings, so every WGIS `level` is the
+  placeholder "Classes"; the watcher leaves it out of the push body
+  (`_GENERIC_LEVELS`). Courses already underway are listed with their past
+  start date and so drop out of the feed, which lists upcoming classes only.
+  `/onlineclasses` (9 workshops today) is still unscoped.
+- **UCB** group headings that carry a course name ("Advanced Study Improv:
+  Improv to Sketch") now take the group's subject (`_group_categories`); two
+  live sections had been alerting as `other` only.
+- **Classes tab scrolling**: tapping a school or subject header scrolls that
+  header to the top (`keepInView`), so what it opened is on screen. Opening a
+  school closes the one above it, which used to leave the tapped school far
+  off the top. `UITEST_CLASSES_STEPS` replays header taps in the simulator.
+- **UCB sign-in**: "Remember me" is now applied to every UCB login form, not
+  only `/my-account` and `/checkout` (a class page, a show page, the header
+  panel, `wp-login.php`), and a login form with no checkbox gets a hidden
+  `rememberme=forever`. Without it WordPress sets a session cookie, which is
+  gone the next time the app is terminated. Remembered logins still end when
+  UCB's cookie does (WordPress's default is 14 days). Not exercised with a
+  real UCB account.
+
 ## Sources (id · method · the quirks that matter)
 
 | id | Theater | Method & quirks |
@@ -206,7 +254,8 @@ turn those into APNs pushes on their registered devices.
   then, `if: always()`, dispatches its own successor (3 attempts). Each
   iteration runs `python watcher.py --ucb` first, delivering and persisting
   UCB alerts before `python watcher.py --all-if-stale 20`: the UCB registration catalog
-  is checked every iteration. Each other school has its own 20-hour interval.
+  is checked every iteration. Each other school has its own 20-hour interval
+  (WGIS: 15 minutes).
   Failed schools keep their known IDs and retry after an hour. Concurrency group
   `class-watch-chain` for the chain; one-shot modes (including diagnostics) get
   a per-run group so they are not cancelled by the chain's self-dispatch.

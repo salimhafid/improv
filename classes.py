@@ -34,7 +34,9 @@ from sources import CLASS_SOURCES, ucb_classes
 
 log = logging.getLogger("ucb.classes")
 
-_CLASS_INTERVALS = {sid: 3600 for sid in ("ucb_ny", "ucb_la", "ucb_online")}
+# Hourly: UCB's shared catalog, and WGIS, whose two listing pages are one
+# request each and carry the "sold out" flag the app shows.
+_CLASS_INTERVALS = {sid: 3600 for sid in ("ucb_ny", "ucb_la", "ucb_online", "wgis_ny", "wgis_la")}
 _DEFAULT_CLASS_INTERVAL = 24 * 3600
 _GRACE = 30 * 60
 

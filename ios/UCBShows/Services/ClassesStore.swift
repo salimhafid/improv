@@ -184,14 +184,18 @@ final class ClassesStore {
         self.loader = FeedLoader(service)
     }
 
-    /// Check on launch, foreground, and while the app is open.
+    /// Check on launch, foreground, and while the app is open. Read past the
+    /// CDN: a class alert may have arrived while the app was closed, and its
+    /// class has to be in the list when the app opens.
     func refreshIfStale(maxAge: TimeInterval = 300) async {
-        await loader.refreshIfStale(maxAge: maxAge, apply: apply)
+        await loader.refreshIfStale(maxAge: maxAge, uncached: true, apply: apply)
     }
 
     /// A user action or class alert revalidates even a recently checked feed.
-    func refresh(force: Bool = true) async {
-        await loader.refresh(force: force, apply: apply)
+    /// `uncached` (class alerts) reads past the CDN, whose copy can be five
+    /// minutes behind the publish that followed the alert.
+    func refresh(force: Bool = true, uncached: Bool = false) async {
+        await loader.refresh(force: force, uncached: uncached, apply: apply)
     }
 
     // MARK: Class alerts
@@ -238,8 +242,13 @@ final class ClassesStore {
     /// as does the offline logic harness (which has no network and no bundle
     /// cache to load from).
     func apply(_ payload: ClassesPayload) {
+        let generated = payload.generatedAt.flatMap(DateUtils.parseTimestamp)
+        // The CDN can answer with an older publish than the one an alert's
+        // uncached read already showed; taking it would make the new class
+        // vanish again until the CDN caught up.
+        if let generated, let lastUpdated, generated < lastUpdated { return }
         allClasses = payload.classes
-        lastUpdated = payload.generatedAt.flatMap(DateUtils.parseTimestamp)
+        lastUpdated = generated
         sourcesInfo = payload.sources ?? []
         feedVersion &+= 1
         layoutCache = nil

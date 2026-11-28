@@ -90,6 +90,11 @@ class UcbCatalogTests(unittest.TestCase):
         self.assertEqual(next(iter(scanned["ucb_la"].values()))["categories"], ["sketch_character", "intensives"])
         self.assertEqual(next(iter(scanned["ucb_online"].values()))["categories"], ["acting"])
 
+    def test_a_group_titled_with_its_own_course_keeps_the_groups_subject(self):
+        self.assertEqual(ucb_classes._group_categories("Advanced Study Improv: Improv to Sketch"), ["improv"])
+        self.assertEqual(ucb_classes._group_categories("Improv Workshops & Drop-Ins"), ["improv", "workshop"])
+        self.assertEqual(ucb_classes._group_categories("Something New: A Course"), [])
+
     def test_only_new_uncategorized_noncore_sections_fetch_explicit_detail_subjects(self):
         def acting(slug, **kwargs):
             return section(course=slug, city="Online", venue="Online", title="Commercial Auditioning",

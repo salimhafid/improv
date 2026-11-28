@@ -51,6 +51,22 @@ xcrun swiftc -parse-as-library -o "$BUILD_DIR/class_alert_store_tests" \
   tests/ios/ClassAlertsStoreTests.swift
 "$BUILD_DIR/class_alert_store_tests"
 
+echo "── Notification routing tests ─────────────────────────"
+xcrun swiftc -parse-as-library -o "$BUILD_DIR/notification_router_tests" \
+  ios/UCBShows/Support/DateUtils.swift \
+  ios/UCBShows/Support/AppSupport.swift \
+  ios/UCBShows/Support/SearchText.swift \
+  ios/UCBShows/Models/Show.swift \
+  ios/UCBShows/Models/Talent.swift \
+  ios/UCBShows/Models/Class.swift \
+  ios/UCBShows/Models/ClassCurriculum.swift \
+  ios/UCBShows/Models/Source.swift \
+  ios/UCBShows/Services/FeedService.swift \
+  ios/UCBShows/Services/ClassesStore.swift \
+  ios/UCBShows/Services/NotificationRouter.swift \
+  tests/ios/NotificationRouterTests.swift
+"$BUILD_DIR/notification_router_tests"
+
 echo "── UCB account restoration and lifecycle tests ─────────"
 xcrun swiftc -parse-as-library -o "$BUILD_DIR/ucb_account_store_tests" \
   ios/UCBShows/Services/UCBAccountStore.swift \

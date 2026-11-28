@@ -95,7 +95,14 @@ struct UCBShowsApp: App {
                         app.activeTab = 1
                     }
                     notifications.onForegroundClassAlert = {
-                        Task { await classesStore.refresh() }
+                        // The push beats the feed publish it triggers by up
+                        // to a minute, so look now and twice more.
+                        Task {
+                            for delay in [0, 30, 60] {
+                                try? await Task.sleep(for: .seconds(delay))
+                                await classesStore.refresh(uncached: true)
+                            }
+                        }
                     }
                     notifications.onClassAlert = { tap in
                         app.activeTab = 2

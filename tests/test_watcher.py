@@ -391,6 +391,34 @@ class OthersStaleTests(unittest.TestCase):
                 "magnet": {"ids": [], "updated": ts},
                 "second_city": {"ids": [], "updated": ts}}
 
+    def test_wgis_is_scanned_every_fifteen_minutes(self):
+        from datetime import datetime, timedelta, timezone
+
+        def ago(hours):
+            return (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
+
+        sources = [{"id": "magnet"}, {"id": "wgis_la"}, {"id": "wgis_ny"}]
+        with patch("sources.CLASS_SOURCES", sources):
+            state = {sid: {"ids": [], "updated": ago(0.5)} for sid in ("magnet", "wgis_la", "wgis_ny")}
+            self.assertEqual(watcher.due_other_schools(state, 20), {"wgis_la", "wgis_ny"})
+            state["wgis_ny"]["updated"] = ago(0.1)
+            self.assertEqual(watcher.due_other_schools(state, 20), {"wgis_la"})
+            # A failed WGIS scan waits its own interval, not the hour the daily schools wait.
+            state["_failed_other_scans"] = {"wgis_la": ago(0.1)}
+            self.assertEqual(watcher.due_other_schools(state, 20), set())
+            state["_failed_other_scans"] = {"wgis_la": ago(0.3)}
+            self.assertEqual(watcher.due_other_schools(state, 20), {"wgis_la"})
+
+    def test_generic_wgis_heading_is_not_a_class_type(self):
+        rows = [{"id": "wgis_la/1", "title": "Regifting", "level": "Classes", "instructor": "Will Hines"},
+                {"id": "wgis_la/2", "title": "Level 2", "level": "Currently Running"},
+                {"id": "wgis_la/3", "title": "Harold", "level": "Advanced"}]
+        with patch("sources.CLASS_SOURCES", [{"id": "wgis_la", "fetch": lambda: rows}]):
+            scanned = watcher.scan_others()["wgis_la"]
+        self.assertEqual([scanned[f"wgis_la/{n}"]["type"] for n in (1, 2, 3)], ["", "", "Advanced"])
+        body = watcher.compose("wgis_la", scanned["wgis_la/1"] | {"id": "wgis_la/1", "categories": ["all"]})["pushBody"]
+        self.assertEqual(body, "Regifting\nWill Hines")
+
     def test_never_scanned_is_stale(self):
         self.assertTrue(watcher.due_other_schools({}, 20))
         self.assertTrue(watcher.due_other_schools({"ucb_ny": {"ids": [], "updated": "2026-09-03T00:00:00+00:00"}}, 20),

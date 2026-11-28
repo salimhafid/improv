@@ -122,10 +122,17 @@ final class UCBSession {
     /// Default UCB's real login checkbox to persistent sign-in. Keep the user's
     /// selection through form replacements and validation redirects in this
     /// sheet. WordPress sets and enforces the eventual server-side expiration.
+    ///
+    /// Without "Remember me" WordPress issues a session cookie, which WebKit
+    /// drops when the app is next terminated: the user is signed out by the
+    /// next launch. So this covers every place UCB can ask for a login, not
+    /// only the account page — a class's or a show's own page, checkout, the
+    /// header's sign-in panel, WordPress's own login page — and a login form
+    /// that offers no checkbox at all still asks to be remembered.
     static let rememberMeJS = """
     (() => {
-      if (!\(isUCBOriginJS) || !/^\\/(?:my-account|checkout)(?:\\/|$)/.test(location.pathname)) return;
-      const forms = '\(loginFormSelector)';
+      if (!\(isUCBOriginJS)) return;
+      const forms = '\(loginFormSelector), form#loginform';
       const boxes = 'input[type="checkbox"][name="rememberme"], input[type="checkbox"]#rememberme';
       const seen = new WeakSet();
       const preferenceKey = 'improv.ucb.rememberMe';
@@ -133,8 +140,8 @@ final class UCBSession {
       try { remember = sessionStorage.getItem(preferenceKey) !== 'false'; } catch {}
       const apply = () => {
         for (const form of document.querySelectorAll(forms)) {
-          if (form.closest('header, footer, dialog, [role="banner"], [role="dialog"]')) continue;
-          for (const box of form.querySelectorAll(boxes)) {
+          const found = form.querySelectorAll(boxes);
+          for (const box of found) {
             if (seen.has(box)) continue;
             seen.add(box);
             box.checked = remember;
@@ -142,6 +149,13 @@ final class UCBSession {
               remember = box.checked;
               try { sessionStorage.setItem(preferenceKey, String(remember)); } catch {}
             });
+          }
+          if (!found.length && !seen.has(form) && form.querySelector('input[type="password"]')
+              && !form.querySelector('input[name="rememberme"]')) {
+            seen.add(form);
+            const field = document.createElement('input');
+            field.type = 'hidden'; field.name = 'rememberme'; field.value = 'forever';
+            form.appendChild(field);
           }
         }
       };

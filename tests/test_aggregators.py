@@ -628,5 +628,13 @@ class ClassesWatcherForceTests(AggregatorHarness):
                 state, {"x": row["scraped_at"]}), {"x"})
 
 
+class ClassCadenceTests(unittest.TestCase):
+    def test_ucb_and_wgis_availability_refresh_hourly(self):
+        import classes
+        for sid in ("ucb_ny", "ucb_la", "ucb_online", "wgis_ny", "wgis_la"):
+            self.assertEqual(classes._CLASS_INTERVALS.get(sid), 3600, sid)
+        self.assertNotIn("magnet", classes._CLASS_INTERVALS)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -92,6 +92,16 @@ def _start(dates: str, schedule: str, city: str, today: date) -> str | None:
     return first.isoformat()
 
 
+def _group_categories(heading: str) -> list[str]:
+    """Subject tags for a catalog group heading. UCB also titles a group
+    with its own course ("Advanced Study Improv: Improv to Sketch"); the part
+    before the colon is then the group that classifies it."""
+    for name in (heading, heading.split(":", 1)[0].strip()):
+        if name in _GROUP_CATEGORIES:
+            return list(_GROUP_CATEGORIES[name])
+    return []
+
+
 def _parse_catalog(html: str) -> list[tuple[dict, list[str], bool]]:
     soup = BeautifulSoup(html, "lxml")
     rows = soup.select("tr.ucb-cl-run")
@@ -153,7 +163,7 @@ def _parse_catalog(html: str) -> list[tuple[dict, list[str], bool]]:
             location=clean(where.get_text(", ", strip=True)), is_full=row["data-open"] == "0",
         )
         listed_categories = row.get("data-cat", "").split()
-        categories = listed_categories or list(_GROUP_CATEGORIES.get(item["level"], ()))
+        categories = listed_categories or _group_categories(item["level"])
         tags = categories + row.get("data-freq", "").split()
         sessions.append((item, tags, not listed_categories))
     if not sessions:

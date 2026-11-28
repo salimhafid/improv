@@ -152,6 +152,12 @@ CATEGORY_LABEL = {
 }
 
 _UCB_SCHOOLS = {"ucb_ny", "ucb_la", "ucb_online"}
+# Non-UCB schools the chain scans more often than its daily default: WGIS's
+# listing is one small static page per city, so a new workshop is alerted
+# within minutes rather than up to a day later.
+_FAST_SCAN_HOURS = {"wgis_ny": 0.25, "wgis_la": 0.25}
+# Adapter `level` values that are a page heading or a status, not a class type.
+_GENERIC_LEVELS = {"currently running", "classes"}
 _CORE_LEVELS = {
     "ucb": {"improv": {"101", "201", "301", "401"}, "sketch": {"101", "201", "301"}},
     "brooklyn_cc": {"improv": {"1", "2", "3", "4"}, "sketch": {"1", "2"}},
@@ -312,7 +318,7 @@ def scan_others(schools: set[str] | None = None) -> dict[str, dict[str, dict]]:
             level = clean(c.get("level"))
             meta = {"title": c.get("title") or "", "when": (c.get("start") or "")[:10],
                     "feed_id": str(c["id"]), "instructor": clean(c.get("instructor")),
-                    "type": "" if level.casefold() == "currently running" else level,
+                    "type": "" if level.casefold() in _GENERIC_LEVELS else level,
                     "url": clean(c.get("url"))}
             if src["id"] == "brooklyn_cc":
                 meta["categories"] = class_categories(src["id"], meta["title"], level=level)
@@ -338,9 +344,10 @@ def due_other_schools(state: dict, hours: float | None) -> set[str]:
         updated = parse_dt(entry.get("updated")) if isinstance(entry, dict) else None
         failed = parse_dt(failures.get(school)) if isinstance(failures, dict) else None
         if hours is not None:
-            if updated and (now - updated).total_seconds() < hours * 3600:
+            interval = min(hours, _FAST_SCAN_HOURS.get(school, hours))
+            if updated and (now - updated).total_seconds() < interval * 3600:
                 continue
-            if failed and (now - failed).total_seconds() < min(1, hours) * 3600:
+            if failed and (now - failed).total_seconds() < min(1, interval) * 3600:
                 continue
         due.add(school)
     return due

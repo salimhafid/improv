@@ -173,6 +173,25 @@ enum AccountWebKitTests {
         try await page.expect("!document.querySelector('#rememberme').checked", "Third-party login preferences must be untouched")
         try await page.load("<main>\(login)</main>", at: "https://www.ucbcomedy.com/checkout/")
         try await page.expect("document.querySelector('#rememberme').checked", "Recognize a WooCommerce login in UCB checkout")
+        // A login anywhere else on UCB's site must be remembered too, or the
+        // session ends with the app: a class page, a show page, the header's
+        // sign-in panel, WordPress's own login page.
+        try await page.load("<main>\(login)</main>", at: "https://www.ucbcomedy.com/course/improv-101/1034/")
+        try await page.expect("document.querySelector('#rememberme').checked", "A login on a class page is remembered")
+        try await page.load("<header>\(login)</header><main></main>", at: "https://www.ucbcomedy.com/event/show/")
+        try await page.expect("document.querySelector('#rememberme').checked", "A login in the site header is remembered")
+        try await page.load("<form id='loginform'><input name='log'><input type='password' name='pwd'><input type='checkbox' name='rememberme' id='rememberme' value='forever'></form>",
+                            at: "https://www.ucbcomedy.com/wp-login.php")
+        try await page.expect("document.querySelector('#rememberme').checked", "WordPress's own login page is remembered")
+        try await page.load("<main><form class='woocommerce-form-login'><input name='username'><input type='password' name='password'></form></main>",
+                            at: "https://www.ucbcomedy.com/my-account/")
+        try await page.expect("document.querySelector('form input[type=hidden][name=rememberme]')?.value === 'forever'",
+                              "A login form without the checkbox still asks to be remembered")
+        try await page.expect("document.querySelectorAll('form input[name=rememberme]').length === 1",
+                              "The remember field is added once")
+        try await page.load("<main><form class='woocommerce-form-login'><input name='username'><input type='password' name='password'></form></main>",
+                            at: "https://example.org/my-account/")
+        try await page.expect("!document.querySelector('form input[name=rememberme]')", "Other sites' login forms are untouched")
 
         try await testUCBSessionRefresh()
         print("UCB account WebKit tests passed")
