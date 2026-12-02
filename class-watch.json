@@ -1,8 +1,8 @@
 {
  "annoyance": {
   "ids": [
-   "annoyance/ap1-mondays-with-tbd-t127",
-   "annoyance/ap1-sundays-with-tbd-t127-0a1b2594-0c2e-4570-8ebc-21763b6e3c98",
+   "annoyance/ap1-mondays-with-jillian-mueller-t127",
+   "annoyance/ap1-sundays-with-jillian-mueller-t127",
    "annoyance/ap1-thursdays-with-tbd-t127",
    "annoyance/ap1-tuesdays-with-tbd-t127",
    "annoyance/ap1-wednesdays-with-tbd-t127",
@@ -22,7 +22,7 @@
    "annoyance/ap4-wednesdays-with-bruce-phillips-t127",
    "annoyance/ap5-wednesdays-with-lauren-rivas-t127",
    "annoyance/crass1-sundays-with-hails-reeves-t127",
-   "annoyance/crass2-tuesdays-with-tbd-t127",
+   "annoyance/crass2-tuesdays-with-jillian-mueller-t127",
    "annoyance/creating-characters-crafting-a-5-minute-solo-set-tuesdays-with-max-kantor-t127",
    "annoyance/fall-intensive-part-1-november-8-12",
    "annoyance/fall-intensive-part-1-october-4-8",
@@ -46,8 +46,8 @@
    "annoyance/workshop-drop-in-improv-classes",
    "annoyance/workshop-you-already-did-the-funny-thing-with-jeff-quintana"
   ],
-  "new_at": "2026-11-19T12:22:48.472759+00:00",
-  "updated": "2026-12-01T04:39:41.048912+00:00"
+  "new_at": "2026-12-02T00:40:46.124046+00:00",
+  "updated": "2026-12-02T00:40:46.124046+00:00"
  },
  "brooklyn_cc": {
   "ids": [
@@ -100,7 +100,7 @@
    "brooklyn_cc/19664"
   ],
   "new_at": "2026-11-17T20:19:42.922618+00:00",
-  "updated": "2026-12-01T04:39:41.048912+00:00"
+  "updated": "2026-12-02T00:40:46.124046+00:00"
  },
  "io_chicago": {
   "ids": [
@@ -159,7 +159,7 @@
    "io_chicago/winter-one-week-intensive-2026-ad48d354-728b-4a75-b29f-e84ea0e05901"
   ],
   "new_at": "2026-11-25T08:30:32.400321+00:00",
-  "updated": "2026-12-01T04:39:41.048912+00:00"
+  "updated": "2026-12-02T00:40:46.124046+00:00"
  },
  "logan_square": {
   "ids": [
@@ -167,7 +167,7 @@
    "logan_square/smallprov-workshop-with-kennedy-baldwin"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-01T04:39:41.048912+00:00"
+  "updated": "2026-12-02T00:40:46.124046+00:00"
  },
  "magnet": {
   "ids": [
@@ -187,7 +187,6 @@
    "magnet/12049",
    "magnet/12050",
    "magnet/12051",
-   "magnet/12052",
    "magnet/12053",
    "magnet/12054",
    "magnet/12055",
@@ -229,7 +228,7 @@
    "magnet/12097"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-01T04:39:41.048912+00:00"
+  "updated": "2026-12-02T00:40:46.124046+00:00"
  },
  "second_city": {
   "ids": [
@@ -245,9 +244,6 @@
    "second_city/46613",
    "second_city/46615",
    "second_city/46616",
-   "second_city/46657",
-   "second_city/46658",
-   "second_city/46659",
    "second_city/46681",
    "second_city/46682",
    "second_city/46683",
@@ -365,7 +361,7 @@
    "second_city/46937"
   ],
   "new_at": "2026-12-01T04:39:41.048912+00:00",
-  "updated": "2026-12-01T04:39:41.048912+00:00"
+  "updated": "2026-12-02T00:40:46.124046+00:00"
  },
  "ucb_la": {
   "ids": [
@@ -445,7 +441,7 @@
    "section-sketch-201-101"
   ],
   "new_at": "2026-11-28T06:23:02.173947+00:00",
-  "updated": "2026-12-02T00:38:36.143117+00:00"
+  "updated": "2026-12-02T00:40:36.458160+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -522,7 +518,7 @@
    "section-sketch-seminar-1"
   ],
   "new_at": "2026-11-29T19:55:15.033970+00:00",
-  "updated": "2026-12-02T00:38:36.143117+00:00"
+  "updated": "2026-12-02T00:40:36.458160+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -546,7 +542,7 @@
    "section-online-pilot-writing-115"
   ],
   "new_at": "2026-11-29T19:55:15.033970+00:00",
-  "updated": "2026-12-02T00:38:36.143117+00:00"
+  "updated": "2026-12-02T00:40:36.458160+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -588,7 +584,7 @@
    "wgis_la/1934"
   ],
   "new_at": "2026-12-01T16:56:14.364805+00:00",
-  "updated": "2026-12-02T00:38:36.894029+00:00"
+  "updated": "2026-12-02T00:40:46.124046+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -596,6 +592,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-02T00:38:36.894029+00:00"
+  "updated": "2026-12-02T00:40:46.124046+00:00"
  }
 }
