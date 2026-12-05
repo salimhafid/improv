@@ -47,7 +47,7 @@
    "annoyance/workshop-you-already-did-the-funny-thing-with-jeff-quintana"
   ],
   "new_at": "2026-12-02T00:40:46.124046+00:00",
-  "updated": "2026-12-04T12:44:59.589100+00:00"
+  "updated": "2026-12-05T08:46:16.722196+00:00"
  },
  "brooklyn_cc": {
   "ids": [
@@ -98,44 +98,46 @@
    "brooklyn_cc/19664"
   ],
   "new_at": "2026-11-17T20:19:42.922618+00:00",
-  "updated": "2026-12-04T12:44:59.589100+00:00"
+  "updated": "2026-12-05T08:46:16.722196+00:00"
  },
  "io_chicago": {
   "ids": [
    "io_chicago/advanced-harold-weekend-intensive-august-7th-8th",
    "io_chicago/advanced-harold-weekend-intensive-may-22nd-23rd",
+   "io_chicago/applied-improv-part-a-tuesdays-from-7-9pm-w-alex-beard",
+   "io_chicago/applied-improv-part-b-tuesdays-from-7-9pm-w-alex-beard",
    "io_chicago/drop-in-improv-with-gretchen-eng",
    "io_chicago/fall-one-week-intensive-2027",
-   "io_chicago/improv-clinic-the-deconstruction",
-   "io_chicago/improv-to-sketch-1-tuesdays-from-7-10pm",
-   "io_chicago/io-improv-advanced-harold-47921342-7574-496e-b05c-d767db922764",
-   "io_chicago/io-improv-level-1-mondays-from-7-10pm-4ed37f85-ebc7-4494-8f5c-4f55a0e65972",
-   "io_chicago/io-improv-level-1-saturdays-from-12-3pm-8c29f489-9569-4759-a490-50eb5a4bf7c4",
-   "io_chicago/io-improv-level-1-sundays-from-12-3pm-49a1b523-49b5-44d8-ae04-8f605a6e0c6b",
-   "io_chicago/io-improv-level-1-thursdays-from-7-10pm-f3a77017-8d53-412e-a651-acdd64c82601",
-   "io_chicago/io-improv-level-1-tuesdays-from-7-10pm-ab74373b-0e1f-4dd7-99e3-5e03e890b9a0",
-   "io_chicago/io-improv-level-1-wednesdays-from-7-10pm-1e53588a-f92d-4c53-847a-233a4058d8a8",
-   "io_chicago/io-improv-level-2-mondays-from-7-10pm-9aadc721-7b94-46dc-918f-4d883a992b1c",
-   "io_chicago/io-improv-level-2-saturdays-from-12-3pm-6b0b71f7-4409-4cd0-bfce-8b4c2148508e",
-   "io_chicago/io-improv-level-2-thursdays-from-7-10pm-d978f5cf-cca9-4976-98e3-1e5e6464ec74",
-   "io_chicago/io-improv-level-2-tuesdays-from-7-10pm-136c9f3c-3813-4f03-911b-27c921d3776f",
-   "io_chicago/io-improv-level-2-wednesdays-from-7-10pm-a4eccdd2-78f4-44e7-9ee5-6ec8f10ff71f",
-   "io_chicago/io-improv-level-3-mondays-from-7-10pm-51de2aeb-cf48-4654-a24e-db25e31bd4f3",
-   "io_chicago/io-improv-level-3-saturdays-from-12-3pm-15151bba-f67c-4796-85de-914e6df21453",
-   "io_chicago/io-improv-level-3-thursdays-from-7-10pm-ad72210a-7912-4437-b6b2-5e68a2330780",
-   "io_chicago/io-improv-level-3-tuesdays-from-7-10pm-69c9874a-b258-4d37-94a4-e416795cfcd3",
-   "io_chicago/io-improv-level-3-wednesdays-from-7-10pm-81148d2f-4bc8-4f48-b4c1-041befd85a82",
-   "io_chicago/io-improv-level-4-mondays-from-7-10pm-efb559d9-98d6-4f70-8a3e-11bee268f809",
-   "io_chicago/io-improv-level-4-saturdays-from-12-3pm-5047607e-cd0e-4578-9c52-763afeed0be5",
-   "io_chicago/io-improv-level-4-thursdays-from-7-10pm-669ad92d-893e-4b14-976f-3ef33d00d578",
-   "io_chicago/io-improv-level-4-wednesdays-from-7-10pm-35eb00fb-0fa1-4cfb-a4fd-1ef326614d08",
-   "io_chicago/io-improv-level-5-mondays-from-7-10pm-69b6d787-2911-4bf6-8f1f-4a80bbfb49d3",
-   "io_chicago/io-improv-level-5-saturdays-from-12-3pm-b88cd90e-dadc-4f09-b711-2e124246a4f3",
-   "io_chicago/io-improv-level-5-thursdays-from-7-10pm-9d5ecddc-d1fe-43cf-99ca-ba28757da6f8",
-   "io_chicago/io-improv-level-5-wednesdays-from-7-10pm-76aeba21-d897-4e87-a984-1dd948dd4d8f",
+   "io_chicago/improv-clinic-the-deconstruction-w-nicole-carter",
+   "io_chicago/improv-to-sketch-1-tuesdays-from-7-10pm-w-andy-bolduc",
+   "io_chicago/io-improv-advanced-harold-w-dani-james",
+   "io_chicago/io-improv-level-1-mondays-from-7-10pm-w-anthony-leblanc",
+   "io_chicago/io-improv-level-1-saturdays-from-12-3pm-w-kennedy-baldwin",
+   "io_chicago/io-improv-level-1-sundays-from-12-3pm-w-jonathan-lee-rey-1e3d6313-584c-404f-b37a-7d900da9136b",
+   "io_chicago/io-improv-level-1-thursdays-from-7-10pm-w-andy-bolduc",
+   "io_chicago/io-improv-level-1-tuesdays-from-7-10pm-w-jess-rogers",
+   "io_chicago/io-improv-level-1-wednesdays-from-7-10pm-w-tj-king-6e61463a-316b-45dc-ad19-4d33833776ed",
+   "io_chicago/io-improv-level-2-mondays-from-7-10pm-w-lisa-burton",
+   "io_chicago/io-improv-level-2-saturdays-from-12-3pm-w-clayton-margeson",
+   "io_chicago/io-improv-level-2-thursdays-from-7-10pm-w-ryan-bowman",
+   "io_chicago/io-improv-level-2-tuesdays-from-7-10pm-w-emily-anderson-0a13a9c9-6115-4979-84dc-982747cbbf03",
+   "io_chicago/io-improv-level-2-wednesdays-from-7-10pm-w-nicole-carter",
+   "io_chicago/io-improv-level-3-mondays-from-7-10pm-w-matty-vergun-0c753546-e4a5-4359-9aae-4ede05af4421",
+   "io_chicago/io-improv-level-3-saturdays-from-12-3pm-w-sarah-dell-amico",
+   "io_chicago/io-improv-level-3-thursdays-from-7-10pm-w-chris-littrell",
+   "io_chicago/io-improv-level-3-tuesdays-from-7-10pm-w-clayton-margeson",
+   "io_chicago/io-improv-level-3-wednesdays-from-7-10pm-w-leila-gorstein",
+   "io_chicago/io-improv-level-4-mondays-from-7-10pm-w-craig-uhlir",
+   "io_chicago/io-improv-level-4-saturdays-from-12-3pm-w-lisa-burton",
+   "io_chicago/io-improv-level-4-thursdays-from-7-10pm-w-james-dugan-fb1c0811-11d5-4d08-85ae-5f018e6c9692",
+   "io_chicago/io-improv-level-4-wednesdays-from-7-10pm-w-zoe-agapinan",
+   "io_chicago/io-improv-level-5-mondays-from-7-10pm-w-eddie-pina",
+   "io_chicago/io-improv-level-5-saturdays-from-12-3pm-w-mary-catherine-curran",
+   "io_chicago/io-improv-level-5-thursdays-from-7-10pm-w-bill-arnett-94effdde-6b0c-4317-9005-094e7f3c760d",
+   "io_chicago/io-improv-level-5-wednesdays-from-7-10pm-w-aram-rayzian",
    "io_chicago/masterclass-don-t-be-cute-with-tj-jagodowski",
-   "io_chicago/music-improv-1-m-sundays-from-12-3pm",
-   "io_chicago/music-improv-1-m-wednesdays-from-7-10pm-d461c0fd-3946-4ffa-9fbc-9353c4e7279c",
+   "io_chicago/music-improv-1-m-sundays-from-12-3pm-w-allen-lucas-68ed730f-bf34-4aa0-86fb-8c7ffd7ae0cd",
+   "io_chicago/music-improv-1-m-wednesdays-from-7-10pm-w-allen-lucas-53ee2fa7-e992-44f0-a26a-3a136de334ef",
    "io_chicago/music-improv-drop-in",
    "io_chicago/music-improv-one-week-spring-intensive-march-2027",
    "io_chicago/music-improv-one-week-summer-intensive-august-2027",
@@ -147,7 +149,7 @@
    "io_chicago/spring-break-2027-teen-sketch",
    "io_chicago/spring-break-2027-youth-comedy-camp",
    "io_chicago/spring-one-week-intensive-2027",
-   "io_chicago/stand-up-comedy-saturdays-3-6pm-781718ad-4ab1-476c-bc24-64d2c4b92692",
+   "io_chicago/stand-up-comedy-saturdays-3-6pm-w-maureen-nolan",
    "io_chicago/summer-intensive-2027",
    "io_chicago/summer-one-week-intensive-august-2027",
    "io_chicago/summer-one-week-intensive-june-2027",
@@ -157,8 +159,8 @@
    "io_chicago/tv-pilot-presentation-online-class",
    "io_chicago/winter-one-week-intensive-2026-ad48d354-728b-4a75-b29f-e84ea0e05901"
   ],
-  "new_at": "2026-12-02T20:42:13.490543+00:00",
-  "updated": "2026-12-04T12:44:59.589100+00:00"
+  "new_at": "2026-12-05T08:46:16.722196+00:00",
+  "updated": "2026-12-05T08:46:16.722196+00:00"
  },
  "logan_square": {
   "ids": [
@@ -166,7 +168,7 @@
    "logan_square/smallprov-workshop-with-kennedy-baldwin"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-04T12:44:59.589100+00:00"
+  "updated": "2026-12-05T08:46:16.722196+00:00"
  },
  "magnet": {
   "ids": [
@@ -225,7 +227,7 @@
    "magnet/12098"
   ],
   "new_at": "2026-12-03T16:43:55.553482+00:00",
-  "updated": "2026-12-04T12:44:59.589100+00:00"
+  "updated": "2026-12-05T08:46:16.722196+00:00"
  },
  "second_city": {
   "ids": [
@@ -238,7 +240,6 @@
    "second_city/46582",
    "second_city/46586",
    "second_city/46613",
-   "second_city/46615",
    "second_city/46616",
    "second_city/46681",
    "second_city/46682",
@@ -354,10 +355,14 @@
    "second_city/46934",
    "second_city/46936",
    "second_city/46937",
-   "second_city/46956"
+   "second_city/46956",
+   "second_city/46958",
+   "second_city/46959",
+   "second_city/46960",
+   "second_city/46961"
   ],
-  "new_at": "2026-12-04T12:44:59.589100+00:00",
-  "updated": "2026-12-04T12:44:59.589100+00:00"
+  "new_at": "2026-12-05T08:46:16.722196+00:00",
+  "updated": "2026-12-05T08:46:16.722196+00:00"
  },
  "ucb_la": {
   "ids": [
@@ -436,7 +441,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-05T08:44:04.308683+00:00"
+  "updated": "2026-12-05T08:46:04.561330+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -510,7 +515,7 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
   "new_at": "2026-12-03T22:00:00.123019+00:00",
-  "updated": "2026-12-05T08:44:04.308683+00:00"
+  "updated": "2026-12-05T08:46:04.561330+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -533,7 +538,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-03T22:00:00.123019+00:00",
-  "updated": "2026-12-05T08:44:04.308683+00:00"
+  "updated": "2026-12-05T08:46:04.561330+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -579,7 +584,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-04T05:28:17.850246+00:00",
-  "updated": "2026-12-05T08:44:05.317954+00:00"
+  "updated": "2026-12-05T08:46:16.722196+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -587,6 +592,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-05T08:44:05.317954+00:00"
+  "updated": "2026-12-05T08:46:16.722196+00:00"
  }
 }
