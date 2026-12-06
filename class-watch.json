@@ -373,7 +373,6 @@
    "section-advanced-study-improv-commit-to-the-scene-asicts-001",
    "section-character-101-c101-086",
    "section-disruptor-volume-1-intro-to-modern-clown-cdisr1-025",
-   "section-improv-101-i101-1004",
    "section-improv-101-i101-1009",
    "section-improv-101-i101-1010",
    "section-improv-101-i101-1013",
@@ -427,7 +426,6 @@
    "section-musical-improv-201-mi201-033",
    "section-musical-improv-201-mi201-034",
    "section-musical-improv-301-mi301-020",
-   "section-puns-presence-personality-puns-001",
    "section-sketch-101-s101-198",
    "section-sketch-101-s101-199",
    "section-sketch-101-s101-201",
@@ -441,7 +439,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-06T19:58:37.406793+00:00"
+  "updated": "2026-12-06T20:00:39.739934+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -470,6 +468,8 @@
    "section-improv-101-i101-1034",
    "section-improv-101-i101-1037",
    "section-improv-101-i101-1038",
+   "section-improv-101-i101-1042",
+   "section-improv-101-i101-1043",
    "section-improv-101-ii101-016",
    "section-improv-101-ii101-021",
    "section-improv-101-ii101-022",
@@ -484,14 +484,12 @@
    "section-improv-201-ii201-013",
    "section-improv-201-ii201-018",
    "section-improv-201-ii201-019",
-   "section-improv-301-i301-347",
    "section-improv-301-i301-352",
    "section-improv-301-i301-353",
    "section-improv-301-i301-354",
    "section-improv-301-i301-355",
    "section-improv-301-i301-359",
    "section-improv-401-i401-236",
-   "section-improv-401-i401-237",
    "section-improv-401-i401-238",
    "section-improv-401-i401-239",
    "section-improv-401-i401-246",
@@ -501,26 +499,28 @@
    "section-intro-to-stand-up-comedy-isup-059",
    "section-intro-to-stand-up-comedy-isup-060",
    "section-musical-improv-101-m101-065",
-   "section-musical-improv-201-mi201-031",
    "section-punch-up-your-sketch-wpu-5",
    "section-sketch-101-s101-195",
    "section-sketch-101-s101-197",
    "section-sketch-101-s101-200",
    "section-sketch-101-s101-202",
    "section-sketch-101-s101-203",
+   "section-sketch-101-s101-206",
    "section-sketch-201-s201-098",
+   "section-sketch-201-s201-102",
+   "section-sketch-201-s201-103",
    "section-sketch-301-s301-037",
-   "section-sketch-seminar-ss-1",
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
-  "new_at": "2026-12-03T22:00:00.123019+00:00",
-  "updated": "2026-12-06T19:58:37.406793+00:00"
+  "new_at": "2026-12-06T20:00:39.739934+00:00",
+  "updated": "2026-12-06T20:00:39.739934+00:00"
  },
  "ucb_online": {
   "ids": [
    "section-creating-a-one-person-show-ops-021",
    "section-creating-short-form-digital-comedy-ocsfdc-001",
    "section-first-impressions-firs-006",
+   "section-online-commercial-auditioning-ca-31",
    "section-online-improv-101-oi101-090",
    "section-online-improv-101-oi101-091",
    "section-online-improv-101-oi101-092",
@@ -535,8 +535,8 @@
    "section-online-sketch-101-os101-118",
    "section-online-sketch-201-os201-036"
   ],
-  "new_at": "2026-12-03T22:00:00.123019+00:00",
-  "updated": "2026-12-06T19:58:37.406793+00:00"
+  "new_at": "2026-12-06T20:00:39.739934+00:00",
+  "updated": "2026-12-06T20:00:39.739934+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -581,7 +581,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-04T05:28:17.850246+00:00",
-  "updated": "2026-12-06T19:58:38.107818+00:00"
+  "updated": "2026-12-06T20:00:42.828005+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -589,6 +589,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-06T19:58:38.107818+00:00"
+  "updated": "2026-12-06T20:00:42.828005+00:00"
  }
 }
