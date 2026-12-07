@@ -403,7 +403,6 @@
    "section-improv-201-ii201-016",
    "section-improv-201-ii201-017",
    "section-improv-301-i301-344",
-   "section-improv-301-i301-348",
    "section-improv-301-i301-350",
    "section-improv-301-i301-351",
    "section-improv-301-i301-356",
@@ -420,7 +419,6 @@
    "section-intro-to-clown-with-corey-podell-clow-004",
    "section-intro-to-improvised-hip-hop-intr-001",
    "section-intro-to-stand-up-comedy-isup-61",
-   "section-musical-improv-101-m101-063",
    "section-musical-improv-101-m101-064",
    "section-musical-improv-201-mi201-033",
    "section-musical-improv-201-mi201-034",
@@ -438,7 +436,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-07T02:54:55.573984+00:00"
+  "updated": "2026-12-07T02:56:57.619209+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -469,6 +467,7 @@
    "section-improv-101-i101-1038",
    "section-improv-101-i101-1042",
    "section-improv-101-i101-1043",
+   "section-improv-101-i101-1044",
    "section-improv-101-ii101-016",
    "section-improv-101-ii101-021",
    "section-improv-101-ii101-022",
@@ -488,15 +487,18 @@
    "section-improv-301-i301-354",
    "section-improv-301-i301-355",
    "section-improv-301-i301-359",
+   "section-improv-301-i301-366",
    "section-improv-401-i401-236",
    "section-improv-401-i401-238",
    "section-improv-401-i401-239",
    "section-improv-401-i401-246",
    "section-improv-401-i401-247",
+   "section-improv-401-i401-251",
    "section-improv-drop-in-idi-2",
    "section-intro-to-clown-with-corey-podell-clow-5",
    "section-intro-to-stand-up-comedy-isup-059",
    "section-intro-to-stand-up-comedy-isup-060",
+   "section-intro-to-stand-up-comedy-isup-62",
    "section-musical-improv-101-m101-065",
    "section-punch-up-your-sketch-wpu-5",
    "section-sketch-101-s101-195",
@@ -511,8 +513,8 @@
    "section-sketch-301-s301-037",
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
-  "new_at": "2026-12-06T20:00:39.739934+00:00",
-  "updated": "2026-12-07T02:54:55.573984+00:00"
+  "new_at": "2026-12-07T02:56:57.619209+00:00",
+  "updated": "2026-12-07T02:56:57.619209+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -535,7 +537,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-06T20:00:39.739934+00:00",
-  "updated": "2026-12-07T02:54:55.573984+00:00"
+  "updated": "2026-12-07T02:56:57.619209+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -579,7 +581,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-06T21:48:38.539764+00:00",
-  "updated": "2026-12-07T02:54:56.213433+00:00"
+  "updated": "2026-12-07T02:56:59.871418+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -587,6 +589,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-07T02:54:56.213433+00:00"
+  "updated": "2026-12-07T02:56:59.871418+00:00"
  }
 }
