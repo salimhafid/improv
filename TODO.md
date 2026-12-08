@@ -3,6 +3,23 @@
 Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
 1.8.2 (32) is live, 1.9 (34) is waiting for review, and the Class Alerts in-app purchase is approved.
 
+## UCB sign-in after the December account redesign (1.9.1)
+
+- [x] Fix on branch `fix/student-ticket` (not merged to main): the sign-in
+      sheet recognises UCB's redesigned account pages by WordPress's
+      `logged-in` body class; reserved cards, the "claimed" banner and a
+      spent weekly allowance are read from the new markup. The page-reading
+      scripts were run read-only against a live signed-in student account.
+- [x] **1.9.1 (35) uploaded** 2026-12-08 18:13 UTC (TestFlight, VALID; build
+      `d3c496e9-6a97-4850-b082-de8b65ddbbfa`). 1.9 is live, so its train is
+      closed. Not submitted for review; no 1.9.1 version record exists yet.
+      Next app change must bump the build past 35.
+- [ ] On a device: sign in from a show page and confirm the sheet closes by
+      itself, the wallet lists reserved shows with titles and times, and the
+      sign-in survives force-quitting the app.
+- [ ] A real in-app claim (the test account's weekly allowance was spent;
+      it resets 2026-12-15).
+
 ## Instructor alerts (1.9)
 
 - [x] Watcher and app code merged 2026-11-28 (CONTEXT.md, "Instructor alerts
