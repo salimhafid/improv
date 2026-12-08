@@ -365,7 +365,6 @@
    "section-character-101-c101-086",
    "section-disruptor-volume-1-intro-to-modern-clown-cdisr1-025",
    "section-improv-101-i101-1009",
-   "section-improv-101-i101-1010",
    "section-improv-101-i101-1013",
    "section-improv-101-i101-1015",
    "section-improv-101-i101-1016",
@@ -426,7 +425,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-08T19:41:43.656290+00:00"
+  "updated": "2026-12-08T19:43:45.351330+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -436,7 +435,6 @@
    "section-advanced-study-improv-resurrecting-an-ancient-form-the-structur-asiraf-1",
    "section-advanced-study-performance-the-convergence-asptc-001",
    "section-advanced-study-performance-thematic-harolds-aspth-001",
-   "section-character-101-c101-084",
    "section-character-101-c101-085",
    "section-character-101-c101-87",
    "section-character-201-c201-008",
@@ -500,7 +498,7 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
   "new_at": "2026-12-07T02:56:57.619209+00:00",
-  "updated": "2026-12-08T19:41:43.656290+00:00"
+  "updated": "2026-12-08T19:43:45.351330+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -522,7 +520,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-06T20:00:39.739934+00:00",
-  "updated": "2026-12-08T19:41:43.656290+00:00"
+  "updated": "2026-12-08T19:43:45.351330+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -565,7 +563,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-07T18:06:13.993196+00:00",
-  "updated": "2026-12-08T19:41:44.578161+00:00"
+  "updated": "2026-12-08T19:43:46.254082+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -573,6 +571,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-08T19:41:44.578161+00:00"
+  "updated": "2026-12-08T19:43:46.254082+00:00"
  }
 }
