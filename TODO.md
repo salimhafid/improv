@@ -5,7 +5,7 @@ Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
 
 ## UCB sign-in after the December account redesign (1.9.1)
 
-- [x] Fix on branch `fix/student-ticket` (not merged to main): the sign-in
+- [x] Fix merged to main 2026-12-08 (from `fix/student-ticket`): the sign-in
       sheet recognises UCB's redesigned account pages by WordPress's
       `logged-in` body class; reserved cards, the "claimed" banner and a
       spent weekly allowance are read from the new markup. The page-reading
