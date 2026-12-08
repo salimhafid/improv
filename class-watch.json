@@ -405,7 +405,6 @@
    "section-improv-301-i301-363",
    "section-improv-401-i401-242",
    "section-improv-401-i401-243",
-   "section-improv-401-i401-244",
    "section-improv-401-i401-245",
    "section-improv-401-i401-248",
    "section-improv-401-i401-250",
@@ -429,7 +428,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-08T01:34:38.320774+00:00"
+  "updated": "2026-12-08T01:36:39.905501+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -444,10 +443,8 @@
    "section-character-101-c101-87",
    "section-character-201-c201-008",
    "section-clowning-for-improvisers-cfi-1",
-   "section-funny-for-a-girl-ffg-001",
    "section-generating-ideas-for-stand-up-comedy-going-from-nothing-to-somet-gifsu-2",
    "section-improv-101-i101-1011",
-   "section-improv-101-i101-1014",
    "section-improv-101-i101-1019",
    "section-improv-101-i101-1020",
    "section-improv-101-i101-1021",
@@ -505,7 +502,7 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
   "new_at": "2026-12-07T02:56:57.619209+00:00",
-  "updated": "2026-12-08T01:34:38.320774+00:00"
+  "updated": "2026-12-08T01:36:39.905501+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -522,13 +519,12 @@
    "section-online-pilot-writing-pwo-113",
    "section-online-pilot-writing-pwo-114",
    "section-online-pilot-writing-pwo-115",
-   "section-online-sketch-101-os101-116",
    "section-online-sketch-101-os101-117",
    "section-online-sketch-101-os101-118",
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-06T20:00:39.739934+00:00",
-  "updated": "2026-12-08T01:34:38.320774+00:00"
+  "updated": "2026-12-08T01:36:39.905501+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -572,7 +568,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-07T18:06:13.993196+00:00",
-  "updated": "2026-12-08T01:34:38.979958+00:00"
+  "updated": "2026-12-08T01:36:40.566336+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -580,6 +576,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-08T01:34:38.979958+00:00"
+  "updated": "2026-12-08T01:36:40.566336+00:00"
  }
 }
