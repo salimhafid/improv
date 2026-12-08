@@ -12,8 +12,12 @@ Companion to [CONTEXT.md](CONTEXT.md). As of November 28, 2026, Improv
       scripts were run read-only against a live signed-in student account.
 - [x] **1.9.1 (35) uploaded** 2026-12-08 18:13 UTC (TestFlight, VALID; build
       `d3c496e9-6a97-4850-b082-de8b65ddbbfa`). 1.9 is live, so its train is
-      closed. Not submitted for review; no 1.9.1 version record exists yet.
-      Next app change must bump the build past 35.
+      closed. Next app change must bump the build past 35.
+- [x] **1.9.1 (35) submitted for review** 2026-12-08 at 18:19:23 UTC:
+      version `31564de2-9b5a-48cb-bcdf-af4d4ea70060`, submission
+      `3985142c-51d0-493f-b359-6dcebec3dfb9` (WAITING_FOR_REVIEW, automatic
+      release after approval). What's New: ios/AppStore/whatsnew-1.9.1.txt.
+      Submitted before the device checks below were done.
 - [ ] On a device: sign in from a show page and confirm the sheet closes by
       itself, the wallet lists reserved shows with titles and times, and the
       sign-in survives force-quitting the app.
