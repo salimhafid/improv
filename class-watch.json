@@ -6,13 +6,13 @@
    "annoyance/ap1-thursdays-with-tbd-t127",
    "annoyance/ap1-tuesdays-with-tbd-t127",
    "annoyance/ap1-wednesdays-with-tbd-t127",
-   "annoyance/ap2-mondays-with-tbd-t127",
-   "annoyance/ap2-sundays-with-tbd-t127",
+   "annoyance/ap2-mondays-with-johanna-medrano-t127",
+   "annoyance/ap2-sundays-with-justin-swinson-t127",
    "annoyance/ap2-thursdays-with-cassidy-russell-t127",
    "annoyance/ap2-tuesdays-with-megan-johns-t127",
    "annoyance/ap2-wednesdays-with-casey-alltop-t127",
    "annoyance/ap3-mondays-withtbd-t127",
-   "annoyance/ap3-sundays-withtbd-t127",
+   "annoyance/ap3-sundays-with-johanna-medrano-t127",
    "annoyance/ap3-thursdays-with-chris-kervick-t127",
    "annoyance/ap3-tuesdays-withtbd-t127",
    "annoyance/ap3-wednesdays-with-chris-kervick-t127",
@@ -46,8 +46,8 @@
    "annoyance/workshop-drop-in-improv-classes",
    "annoyance/workshop-you-already-did-the-funny-thing-with-jeff-quintana"
   ],
-  "new_at": "2026-12-02T00:40:46.124046+00:00",
-  "updated": "2026-12-07T20:50:21.318068+00:00"
+  "new_at": "2026-12-08T16:51:55.675288+00:00",
+  "updated": "2026-12-08T16:51:55.675288+00:00"
  },
  "brooklyn_cc": {
   "ids": [
@@ -98,7 +98,7 @@
    "brooklyn_cc/19664"
   ],
   "new_at": "2026-11-17T20:19:42.922618+00:00",
-  "updated": "2026-12-07T20:50:21.318068+00:00"
+  "updated": "2026-12-08T16:51:55.675288+00:00"
  },
  "io_chicago": {
   "ids": [
@@ -161,7 +161,7 @@
    "io_chicago/winter-one-week-intensive-2026-ad48d354-728b-4a75-b29f-e84ea0e05901"
   ],
   "new_at": "2026-12-06T04:47:36.287951+00:00",
-  "updated": "2026-12-07T20:50:21.318068+00:00"
+  "updated": "2026-12-08T16:51:55.675288+00:00"
  },
  "logan_square": {
   "ids": [
@@ -169,7 +169,7 @@
    "logan_square/smallprov-workshop-with-kennedy-baldwin"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-07T20:50:21.318068+00:00"
+  "updated": "2026-12-08T16:51:55.675288+00:00"
  },
  "magnet": {
   "ids": [
@@ -184,7 +184,6 @@
    "magnet/12049",
    "magnet/12050",
    "magnet/12051",
-   "magnet/12052",
    "magnet/12053",
    "magnet/12054",
    "magnet/12055",
@@ -224,10 +223,11 @@
    "magnet/12094",
    "magnet/12095",
    "magnet/12097",
-   "magnet/12098"
+   "magnet/12098",
+   "magnet/12099"
   ],
-  "new_at": "2026-12-03T16:43:55.553482+00:00",
-  "updated": "2026-12-07T20:50:21.318068+00:00"
+  "new_at": "2026-12-08T16:51:55.675288+00:00",
+  "updated": "2026-12-08T16:51:55.675288+00:00"
  },
  "second_city": {
   "ids": [
@@ -246,7 +246,6 @@
    "second_city/46683",
    "second_city/46685",
    "second_city/46686",
-   "second_city/46687",
    "second_city/46688",
    "second_city/46689",
    "second_city/46690",
@@ -349,14 +348,13 @@
    "second_city/46934",
    "second_city/46936",
    "second_city/46937",
-   "second_city/46956",
    "second_city/46958",
    "second_city/46959",
    "second_city/46960",
    "second_city/46961"
   ],
   "new_at": "2026-12-05T08:46:16.722196+00:00",
-  "updated": "2026-12-07T20:50:21.318068+00:00"
+  "updated": "2026-12-08T16:51:55.675288+00:00"
  },
  "ucb_la": {
   "ids": [
@@ -428,7 +426,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-08T16:49:43.479868+00:00"
+  "updated": "2026-12-08T16:51:43.063535+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -502,7 +500,7 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
   "new_at": "2026-12-07T02:56:57.619209+00:00",
-  "updated": "2026-12-08T16:49:43.479868+00:00"
+  "updated": "2026-12-08T16:51:43.063535+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -524,7 +522,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-06T20:00:39.739934+00:00",
-  "updated": "2026-12-08T16:49:43.479868+00:00"
+  "updated": "2026-12-08T16:51:43.063535+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -567,7 +565,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-07T18:06:13.993196+00:00",
-  "updated": "2026-12-08T16:49:44.386827+00:00"
+  "updated": "2026-12-08T16:51:55.675288+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -575,6 +573,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-08T16:49:44.386827+00:00"
+  "updated": "2026-12-08T16:51:55.675288+00:00"
  }
 }
