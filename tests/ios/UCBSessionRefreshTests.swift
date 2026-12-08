@@ -37,6 +37,34 @@ func testUCBSessionRefresh() async throws {
     expect(snapshot.name == "Test Student", "missing student identity")
     expect(requests.map(\.url) == [UCBSession.studentTicketsURL], "signed-in read should use one request")
 
+    // The December 2026 student-tickets page: new title and date classes on
+    // the reserved card, and no count once the week's allowance is spent.
+    let redesigned = """
+        <script>document.body.classList.add('logged-in')</script>
+        <main><div class="woocommerce-MyAccount-content">You’re enrolled, so you get 2 free shows every week.
+        <div class="ucb-student-status is-waiting">You’ve used your free tickets this week</div>
+        <div class="ucb-id-card ucb-id-card--student" data-name="Test Student"><svg class="qr-svg qrcode"></svg></div>
+        <div class="ucb-student-panel" data-panel="upcoming">
+          <article class="ucb-student-claim-item ucb-student-show" data-order="893028">
+            <h3 class="ucb-student-show__title">John and Scott: Two Person Improv</h3>
+            <div class="ucb-student-claim-when">Wed, Dec 9, 2026 · 7:00 PM EST · NY - 14TH ST. Mainstage</div>
+            <button class="ucb-student-release" data-order="893028" data-nonce="fixture">Release</button>
+            <svg class="qr-svg qrcode"><path d="M0 0"/></svg>
+          </article></div>
+        <div class="ucb-student-panel" data-panel="past" hidden>
+          <article class="ucb-student-claim-item" data-order="1"><h3 class="ucb-student-show__title">Old</h3></article>
+        </div></div></main>
+        """
+    pages = [(200, redesigned)]
+    guard case .signedIn(let wallet) = await engine.refresh() else { preconditionFailure("missed the redesigned wallet") }
+    expect(wallet.freeRemaining == 0, "a spent weekly allowance must not read as two free shows")
+    expect(wallet.tickets.count == 1, "only upcoming cards are tickets")
+    expect(wallet.tickets.first?.title == "John and Scott: Two Person Improv", "missed the redesigned card title")
+    expect(wallet.tickets.first?.start == "2026-12-09T19:00:00", "missed the redesigned card showtime")
+    expect(wallet.tickets.first?.venueLabel == "NY - 14TH ST. Mainstage", "missed the redesigned card venue")
+    expect(wallet.tickets.first?.releaseNonce == "fixture", "missed the release control")
+    expect(wallet.tickets.first?.qrSVG.isEmpty == false, "missed the ticket QR")
+
     requests.removeAll()
     pages = [(200, login), (200, tickets)]
     guard case .unknown = await engine.refresh() else { preconditionFailure("a stale login page signed the user out") }

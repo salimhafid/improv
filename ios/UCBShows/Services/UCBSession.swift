@@ -93,8 +93,15 @@ final class UCBSession {
           || (link.pathname === '/wp-login.php' && new URLSearchParams(link.search).get('action') === 'logout')
           || (link.closest('.woocommerce-MyAccount-navigation') && /^\\/my-account\\/(?:edit-account|account-settings|orders|student-tickets|in-person-tickets)\\/?$/.test(link.pathname));
       });
-      if (hasLogin && (hasCard || hasAccountLink)) return 'unknown';
-      if (hasCard || hasAccountLink) return 'signedIn';
+      // WordPress itself marks an authenticated page's <body> `logged-in`,
+      // whatever the theme draws. UCB's December 2026 account pages replaced
+      // the WooCommerce navigation with their own rail (collapsed on a phone)
+      // and moved the logout link, so the dashboard carried none of the
+      // markers above and a completed login was never recognised.
+      const hasSession = document.body?.classList.contains('logged-in') === true;
+      const isAccount = hasCard || hasAccountLink || hasSession;
+      if (hasLogin && isAccount) return 'unknown';
+      if (isAccount) return 'signedIn';
       return hasLogin ? 'signedOut' : 'unknown';
     })()
     """
@@ -432,14 +439,20 @@ final class UCBSession {
       const name = card?.getAttribute('data-name') || '';
       const bodyText = (q('.woocommerce-MyAccount-content')?.innerText || document.body.innerText || '');
       const eligible = /enrolled/i.test(bodyText);
-      const m = bodyText.match(/(\\d+)\\s+of\\s+(\\d+)\\s+free/i);
-      const freeRemaining = m ? parseInt(m[1], 10) : (eligible ? 2 : 0);
-      // Reserved cards, verified against the live DOM (2026-08-13):
+      const m = bodyText.match(/(\\d+)\\s+of\\s+(\\d+)\\s+(?:free|left)/i);
+      // With the week's allowance spent the page gives no count, only
+      // `.ucb-student-status.is-waiting` ("You've used your free tickets").
+      const spent = !!q('.ucb-student-status.is-waiting') || /used (?:both |your )?free/i.test(bodyText);
+      const freeRemaining = m ? parseInt(m[1], 10) : (eligible && !spent ? 2 : 0);
+      // Reserved cards, verified against the live DOM (2026-12-08):
       //   .ucb-student-claim-item[data-order]           the card
-      //     .ucb-ticket__header-title                   "THE PROPHECY"
-      //     .ucb-ticket__header-meta                    "FRI AUGUST 14, 2026 · 7:00 PM · NY - 14TH ST. MAINSTAGE"
-      //     svg.qr-svg.qrcode                           inline QR (path-drawn), present without expanding VIEW TICKET
+      //     .ucb-student-show__title                    "John and Scott: Two Person Improv"
+      //     .ucb-student-claim-when                     "Wed, Dec 9, 2026 · 7:00 PM EST · NY - 14TH ST. Mainstage"
+      //     svg.qr-svg.qrcode                           inline QR (path-drawn), present without expanding Show ticket
       //     button.ucb-student-release[data-order][data-nonce]
+      // Until December 2026 the title and line were `.ucb-ticket__header-title`
+      // and `.ucb-ticket__header-meta`; both spellings are read.
+      const text = (root, selector) => (root.querySelector(selector)?.textContent || '').replace(/\\s+/g, ' ').trim();
       const MONTHS = {JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
       const parseStart = line => {
         const dm = line.match(/\\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[A-Z]*\\.?\\s+(\\d{1,2}),?\\s*(\\d{4})/i);
@@ -474,8 +487,8 @@ final class UCBSession {
           item.getAttribute('data-order'),
           item.querySelector('[data-nonce]')?.getAttribute('data-nonce') || null,
           item.querySelector('svg.qr-svg')?.outerHTML || '',
-          (item.querySelector('.ucb-ticket__header-title')?.innerText || '').trim(),
-          (item.querySelector('.ucb-ticket__header-meta')?.innerText || '').trim());
+          text(item, '.ucb-student-show__title, .ucb-ticket__header-title'),
+          text(item, '.ucb-student-claim-when, .ucb-ticket__header-meta'));
       });
       // Fallback if UCB renames the card class: anchor on the release control.
       if (!tickets.length) {
@@ -500,7 +513,10 @@ final class UCBSession {
       // "Student Ticket" radio row; before it, a `.ucb-student-claim` button.
       // Both carry data-event / data-nonce for the same ucb_student_claim call.
       const b = document.querySelector('input[data-student-claim][data-event]:not(:disabled), .ucb-student-claim[data-event]');
-      const confirmed = /student ticket is confirmed|it.s in your account/i.test(document.body.innerText||'');
+      // A show the student already holds: the picker's "You're in. Student
+      // ticket claimed." banner (December 2026), or the older wording.
+      const confirmed = !!document.querySelector('.ucb-pass-picker__claimed')
+        || /student ticket (?:is confirmed|claimed)|it.s in your account/i.test(document.body.innerText||'');
       return {available: !!b, alreadyClaimed: confirmed, event: b?.dataset.event || null, nonce: b?.dataset.nonce || null};
     })()
     """

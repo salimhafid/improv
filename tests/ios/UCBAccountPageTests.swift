@@ -163,6 +163,32 @@ enum AccountWebKitTests {
 
         try await page.load("<main>\(login)\(dashboard)</main>")
         try await page.stateIs("unknown", "A contradictory public/private page should retain the session")
+
+        // UCB's December 2026 account pages: no WooCommerce navigation, the
+        // rail collapsed on a phone, logout at /login/?action=logout. Only
+        // WordPress's own `logged-in` body class says the login completed.
+        let loggedIn = "<script>document.body.classList.add('logged-in')</script>"
+        let railDashboard = """
+            <main><div class="ucb-acct-rail"><nav class="ucb-acct-rail__nav" hidden>
+              <a href="/login/?action=logout&_wpnonce=fixture">Log out</a></nav></div>
+            <div class="woocommerce-MyAccount-content"><a href="/my-account/student-tickets/">Student tickets</a></div></main>
+            """
+        try await page.load(railDashboard)
+        try await page.stateIs("unknown", "The redesigned dashboard alone proves nothing without WordPress's marker")
+        let beforeRail = page.dashboardMessages
+        try await page.load(loggedIn + railDashboard)
+        try await page.stateIs("signedIn", "A redesigned dashboard on an authenticated page completes the login")
+        let railDeadline = ContinuousClock.now + .seconds(3)
+        while page.dashboardMessages == beforeRail, ContinuousClock.now < railDeadline {
+            try await Task.sleep(for: .milliseconds(15))
+        }
+        guard page.dashboardMessages > beforeRail else {
+            throw FixtureFailure("The login sheet must close on the redesigned dashboard")
+        }
+        try await page.load(loggedIn + "<main>\(login)</main>")
+        try await page.stateIs("unknown", "An authenticated marker beside a real login form is contradictory")
+        try await page.load(loggedIn + railDashboard, at: "https://ucbcomedy.com/show/sample/")
+        try await page.stateIs("unknown", "Being signed in on a show page is not the account page")
         for url in ["https://ucbcomedy.com/my-account/lost-password/", "https://ucbcomedy.com/my-account-lookalike/",
                     "http://ucbcomedy.com/my-account/", "https://ucbcomedy.com.example/my-account/",
                     "https://ucbcomedy.com:444/my-account/", "https://ucbcomedy.com/event/show/"] {

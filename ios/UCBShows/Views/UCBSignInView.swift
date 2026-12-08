@@ -63,6 +63,13 @@ struct UCBSignInView: View {
         .onDisappear {
             verification?.cancel()
             verification = nil
+            // Closed without the sheet recognising a dashboard: a login the
+            // user did complete is still in the shared cookie store, so check
+            // it now rather than at the next launch.
+            if !account.isSignedIn {
+                account.session.endLogin()
+                Task { await account.restoreOnLaunch() }
+            }
         }
     }
 }
