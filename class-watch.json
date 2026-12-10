@@ -422,7 +422,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-10T19:01:13.354903+00:00"
+  "updated": "2026-12-10T19:03:15.202946+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -467,6 +467,7 @@
    "section-improv-301-i301-354",
    "section-improv-301-i301-355",
    "section-improv-301-i301-359",
+   "section-improv-301-i301-365",
    "section-improv-301-i301-366",
    "section-improv-401-i401-236",
    "section-improv-401-i401-238",
@@ -490,13 +491,14 @@
    "section-sketch-301-s301-037",
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
-  "new_at": "2026-12-07T02:56:57.619209+00:00",
-  "updated": "2026-12-10T19:01:13.354903+00:00"
+  "new_at": "2026-12-10T19:03:15.202946+00:00",
+  "updated": "2026-12-10T19:03:15.202946+00:00"
  },
  "ucb_online": {
   "ids": [
    "section-creating-a-one-person-show-ops-021",
    "section-creating-short-form-digital-comedy-ocsfdc-001",
+   "section-creating-short-form-digital-comedy-ocsfdc-2",
    "section-first-impressions-firs-006",
    "section-online-commercial-auditioning-ca-31",
    "section-online-improv-101-oi101-090",
@@ -512,8 +514,8 @@
    "section-online-sketch-101-os101-118",
    "section-online-sketch-201-os201-036"
   ],
-  "new_at": "2026-12-06T20:00:39.739934+00:00",
-  "updated": "2026-12-10T19:01:13.354903+00:00"
+  "new_at": "2026-12-10T19:03:15.202946+00:00",
+  "updated": "2026-12-10T19:03:15.202946+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -555,7 +557,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-07T18:06:13.993196+00:00",
-  "updated": "2026-12-10T19:01:13.881025+00:00"
+  "updated": "2026-12-10T19:03:16.700072+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -563,6 +565,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-10T19:01:13.881025+00:00"
+  "updated": "2026-12-10T19:03:16.700072+00:00"
  }
 }
