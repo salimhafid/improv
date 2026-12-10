@@ -1,8 +1,4 @@
 {
- "_failed_other_scans": {
-  "wgis_la": "2026-12-10T04:52:09.145750+00:00",
-  "wgis_ny": "2026-12-10T04:52:09.145759+00:00"
- },
  "annoyance": {
   "ids": [
    "annoyance/ap1-mondays-with-jillian-mueller-t127",
@@ -403,7 +399,6 @@
    "section-improv-301-i301-358",
    "section-improv-301-i301-361",
    "section-improv-301-i301-363",
-   "section-improv-401-i401-242",
    "section-improv-401-i401-243",
    "section-improv-401-i401-245",
    "section-improv-401-i401-248",
@@ -428,7 +423,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-09T23:25:33.760883+00:00"
+  "updated": "2026-12-10T04:52:31.880734+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -476,7 +471,6 @@
    "section-improv-301-i301-366",
    "section-improv-401-i401-236",
    "section-improv-401-i401-238",
-   "section-improv-401-i401-239",
    "section-improv-401-i401-246",
    "section-improv-401-i401-247",
    "section-improv-401-i401-251",
@@ -487,7 +481,6 @@
    "section-intro-to-stand-up-comedy-isup-62",
    "section-musical-improv-101-m101-065",
    "section-punch-up-your-sketch-wpu-5",
-   "section-sketch-101-s101-197",
    "section-sketch-101-s101-200",
    "section-sketch-101-s101-202",
    "section-sketch-101-s101-203",
@@ -499,7 +492,7 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
   "new_at": "2026-12-07T02:56:57.619209+00:00",
-  "updated": "2026-12-09T23:25:33.760883+00:00"
+  "updated": "2026-12-10T04:52:31.880734+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -521,7 +514,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-06T20:00:39.739934+00:00",
-  "updated": "2026-12-09T23:25:33.760883+00:00"
+  "updated": "2026-12-10T04:52:31.880734+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -563,7 +556,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-07T18:06:13.993196+00:00",
-  "updated": "2026-12-10T03:06:09.042913+00:00"
+  "updated": "2026-12-10T04:52:32.572079+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -571,6 +564,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-10T03:06:09.042913+00:00"
+  "updated": "2026-12-10T04:52:32.572079+00:00"
  }
 }
