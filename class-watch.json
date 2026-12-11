@@ -4,7 +4,7 @@
    "annoyance/ap1-mondays-with-jillian-mueller-t127",
    "annoyance/ap1-sundays-with-jillian-mueller-t127",
    "annoyance/ap1-thursdays-with-jeff-quintana-t127",
-   "annoyance/ap1-tuesdays-with-tbd-t127",
+   "annoyance/ap1-tuesdays-with-greg-lovelace-t127",
    "annoyance/ap1-wednesdays-with-jeff-quintana-t127",
    "annoyance/ap2-mondays-with-johanna-medrano-t127",
    "annoyance/ap2-sundays-with-justin-swinson-t127",
@@ -17,7 +17,7 @@
    "annoyance/ap3-tuesdays-with-jeff-quintana-t127",
    "annoyance/ap3-wednesdays-with-chris-kervick-t127",
    "annoyance/ap4-mondays-with-hails-reeves-t127",
-   "annoyance/ap4-sundays-with-tbd-t127",
+   "annoyance/ap4-sundays-with-greg-lovelace-t127",
    "annoyance/ap4-thursdays-with-ross-taylor-t127",
    "annoyance/ap4-wednesdays-with-bruce-phillips-t127",
    "annoyance/ap5-wednesdays-with-lauren-rivas-t127",
@@ -46,8 +46,8 @@
    "annoyance/workshop-drop-in-improv-classes",
    "annoyance/workshop-you-already-did-the-funny-thing-with-jeff-quintana"
   ],
-  "new_at": "2026-12-09T12:53:12.825768+00:00",
-  "updated": "2026-12-10T08:54:43.864574+00:00"
+  "new_at": "2026-12-11T04:56:11.905881+00:00",
+  "updated": "2026-12-11T04:56:11.905881+00:00"
  },
  "brooklyn_cc": {
   "ids": [
@@ -97,7 +97,7 @@
    "brooklyn_cc/19645"
   ],
   "new_at": "2026-11-17T20:19:42.922618+00:00",
-  "updated": "2026-12-10T08:54:43.864574+00:00"
+  "updated": "2026-12-11T04:56:11.905881+00:00"
  },
  "io_chicago": {
   "ids": [
@@ -160,7 +160,7 @@
    "io_chicago/winter-one-week-intensive-2026-ad48d354-728b-4a75-b29f-e84ea0e05901"
   ],
   "new_at": "2026-12-06T04:47:36.287951+00:00",
-  "updated": "2026-12-10T08:54:43.864574+00:00"
+  "updated": "2026-12-11T04:56:11.905881+00:00"
  },
  "logan_square": {
   "ids": [
@@ -168,7 +168,7 @@
    "logan_square/smallprov-workshop-with-kennedy-baldwin"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-10T08:54:43.864574+00:00"
+  "updated": "2026-12-11T04:56:11.905881+00:00"
  },
  "magnet": {
   "ids": [
@@ -222,18 +222,20 @@
    "magnet/12096",
    "magnet/12097",
    "magnet/12098",
-   "magnet/12099"
+   "magnet/12099",
+   "magnet/12100",
+   "magnet/12101",
+   "magnet/12102",
+   "magnet/12103",
+   "magnet/12104"
   ],
-  "new_at": "2026-12-09T12:53:12.825768+00:00",
-  "updated": "2026-12-10T08:54:43.864574+00:00"
+  "new_at": "2026-12-11T04:56:11.905881+00:00",
+  "updated": "2026-12-11T04:56:11.905881+00:00"
  },
  "second_city": {
   "ids": [
    "second_city/44882",
    "second_city/44883",
-   "second_city/44919",
-   "second_city/44920",
-   "second_city/44921",
    "second_city/46582",
    "second_city/46586",
    "second_city/46616",
@@ -350,10 +352,11 @@
    "second_city/46959",
    "second_city/46960",
    "second_city/46961",
-   "second_city/46970"
+   "second_city/46970",
+   "second_city/46973"
   ],
-  "new_at": "2026-12-10T08:54:43.864574+00:00",
-  "updated": "2026-12-10T08:54:43.864574+00:00"
+  "new_at": "2026-12-11T04:56:11.905881+00:00",
+  "updated": "2026-12-11T04:56:11.905881+00:00"
  },
  "ucb_la": {
   "ids": [
@@ -422,7 +425,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-11T04:53:58.526584+00:00"
+  "updated": "2026-12-11T04:55:58.778224+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -491,7 +494,7 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
   "new_at": "2026-12-10T19:03:15.202946+00:00",
-  "updated": "2026-12-11T04:53:58.526584+00:00"
+  "updated": "2026-12-11T04:55:58.778224+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -514,7 +517,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-10T19:03:15.202946+00:00",
-  "updated": "2026-12-11T04:53:58.526584+00:00"
+  "updated": "2026-12-11T04:55:58.778224+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -556,13 +559,13 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-07T18:06:13.993196+00:00",
-  "updated": "2026-12-11T04:53:59.401182+00:00"
+  "updated": "2026-12-11T04:56:11.905881+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-11T04:53:59.401182+00:00"
+  "updated": "2026-12-11T04:56:11.905881+00:00"
  }
 }
