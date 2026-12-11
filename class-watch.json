@@ -422,7 +422,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-10T21:11:13.224843+00:00"
+  "updated": "2026-12-11T02:37:59.763581+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -480,7 +480,6 @@
    "section-intro-to-stand-up-comedy-isup-060",
    "section-intro-to-stand-up-comedy-isup-62",
    "section-musical-improv-101-m101-065",
-   "section-punch-up-your-sketch-wpu-5",
    "section-sketch-101-s101-200",
    "section-sketch-101-s101-202",
    "section-sketch-101-s101-203",
@@ -492,7 +491,7 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
   "new_at": "2026-12-10T19:03:15.202946+00:00",
-  "updated": "2026-12-10T21:11:13.224843+00:00"
+  "updated": "2026-12-11T02:37:59.763581+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -515,7 +514,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-10T19:03:15.202946+00:00",
-  "updated": "2026-12-10T21:11:13.224843+00:00"
+  "updated": "2026-12-11T02:37:59.763581+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -557,7 +556,7 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-07T18:06:13.993196+00:00",
-  "updated": "2026-12-11T02:37:39.971135+00:00"
+  "updated": "2026-12-11T02:38:00.623979+00:00"
  },
  "wgis_ny": {
   "ids": [
@@ -565,6 +564,6 @@
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-11T02:37:39.971135+00:00"
+  "updated": "2026-12-11T02:38:00.623979+00:00"
  }
 }
