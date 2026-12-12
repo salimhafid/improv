@@ -47,7 +47,7 @@
    "annoyance/workshop-you-already-did-the-funny-thing-with-jeff-quintana"
   ],
   "new_at": "2026-12-11T04:56:11.905881+00:00",
-  "updated": "2026-12-11T04:56:11.905881+00:00"
+  "updated": "2026-12-12T00:57:27.881763+00:00"
  },
  "brooklyn_cc": {
   "ids": [
@@ -92,12 +92,11 @@
    "brooklyn_cc/19410",
    "brooklyn_cc/19546",
    "brooklyn_cc/19548",
-   "brooklyn_cc/19642",
    "brooklyn_cc/19644",
    "brooklyn_cc/19645"
   ],
   "new_at": "2026-11-17T20:19:42.922618+00:00",
-  "updated": "2026-12-11T04:56:11.905881+00:00"
+  "updated": "2026-12-12T00:57:27.881763+00:00"
  },
  "io_chicago": {
   "ids": [
@@ -160,7 +159,7 @@
    "io_chicago/winter-one-week-intensive-2026-ad48d354-728b-4a75-b29f-e84ea0e05901"
   ],
   "new_at": "2026-12-06T04:47:36.287951+00:00",
-  "updated": "2026-12-11T04:56:11.905881+00:00"
+  "updated": "2026-12-12T00:57:27.881763+00:00"
  },
  "logan_square": {
   "ids": [
@@ -168,7 +167,7 @@
    "logan_square/smallprov-workshop-with-kennedy-baldwin"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-11T04:56:11.905881+00:00"
+  "updated": "2026-12-12T00:57:27.881763+00:00"
  },
  "magnet": {
   "ids": [
@@ -181,7 +180,6 @@
    "magnet/12046",
    "magnet/12048",
    "magnet/12049",
-   "magnet/12050",
    "magnet/12051",
    "magnet/12053",
    "magnet/12054",
@@ -227,10 +225,11 @@
    "magnet/12101",
    "magnet/12102",
    "magnet/12103",
-   "magnet/12104"
+   "magnet/12104",
+   "magnet/12105"
   ],
-  "new_at": "2026-12-11T04:56:11.905881+00:00",
-  "updated": "2026-12-11T04:56:11.905881+00:00"
+  "new_at": "2026-12-12T00:57:27.881763+00:00",
+  "updated": "2026-12-12T00:57:27.881763+00:00"
  },
  "second_city": {
   "ids": [
@@ -238,7 +237,6 @@
    "second_city/44883",
    "second_city/46582",
    "second_city/46586",
-   "second_city/46616",
    "second_city/46681",
    "second_city/46682",
    "second_city/46683",
@@ -352,11 +350,15 @@
    "second_city/46959",
    "second_city/46960",
    "second_city/46961",
+   "second_city/46968",
+   "second_city/46969",
    "second_city/46970",
-   "second_city/46973"
+   "second_city/46973",
+   "second_city/46975",
+   "second_city/46977"
   ],
-  "new_at": "2026-12-11T04:56:11.905881+00:00",
-  "updated": "2026-12-11T04:56:11.905881+00:00"
+  "new_at": "2026-12-12T00:57:27.881763+00:00",
+  "updated": "2026-12-12T00:57:27.881763+00:00"
  },
  "ucb_la": {
   "ids": [
@@ -425,7 +427,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-03T23:23:58.364106+00:00",
-  "updated": "2026-12-12T00:55:21.068170+00:00"
+  "updated": "2026-12-12T00:57:21.731541+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -494,7 +496,7 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
   "new_at": "2026-12-10T19:03:15.202946+00:00",
-  "updated": "2026-12-12T00:55:21.068170+00:00"
+  "updated": "2026-12-12T00:57:21.731541+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -517,7 +519,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-10T19:03:15.202946+00:00",
-  "updated": "2026-12-12T00:55:21.068170+00:00"
+  "updated": "2026-12-12T00:57:21.731541+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -557,13 +559,13 @@
    "wgis_la/1942"
   ],
   "new_at": "2026-12-07T18:06:13.993196+00:00",
-  "updated": "2026-12-12T00:55:21.824548+00:00"
+  "updated": "2026-12-12T00:57:27.881763+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-12T00:55:21.824548+00:00"
+  "updated": "2026-12-12T00:57:27.881763+00:00"
  }
 }
