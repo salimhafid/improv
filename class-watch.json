@@ -369,7 +369,6 @@
    "section-improv-101-i101-1013",
    "section-improv-101-i101-1015",
    "section-improv-101-i101-1016",
-   "section-improv-101-i101-1017",
    "section-improv-101-i101-1018",
    "section-improv-101-i101-1023",
    "section-improv-101-i101-1025",
@@ -410,7 +409,6 @@
    "section-improv-301-i301-363",
    "section-improv-301-i301-370",
    "section-improv-301-i301-371",
-   "section-improv-401-i401-243",
    "section-improv-401-i401-245",
    "section-improv-401-i401-248",
    "section-improv-401-i401-250",
@@ -437,18 +435,21 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-12T01:43:22.717993+00:00",
-  "updated": "2026-12-13T23:55:57.794281+00:00"
+  "updated": "2026-12-13T23:58:00.213018+00:00"
  },
  "ucb_ny": {
   "ids": [
    "section-advanced-rep-camp-rc-053",
    "section-advanced-rep-camp-rc-054",
+   "section-advanced-rep-camp-rc-56",
    "section-advanced-study-improv-improv-to-sketch-asi-its-1",
    "section-advanced-study-improv-resurrecting-an-ancient-form-the-structur-asiraf-1",
    "section-advanced-study-performance-the-convergence-asptc-001",
    "section-advanced-study-performance-thematic-harolds-aspth-001",
    "section-character-101-c101-085",
    "section-character-101-c101-87",
+   "section-character-101-c101-88",
+   "section-character-101-c101-89",
    "section-character-201-c201-008",
    "section-clowning-for-improvisers-cfi-1",
    "section-generating-ideas-for-stand-up-comedy-going-from-nothing-to-somet-gifsu-2",
@@ -464,8 +465,14 @@
    "section-improv-101-i101-1042",
    "section-improv-101-i101-1043",
    "section-improv-101-i101-1044",
+   "section-improv-101-i101-1045",
+   "section-improv-101-i101-1046",
+   "section-improv-101-i101-1047",
    "section-improv-101-ii101-021",
    "section-improv-101-ii101-022",
+   "section-improv-101-ii101-567",
+   "section-improv-101-ii101-568",
+   "section-improv-101-ii101-569",
    "section-improv-201-i201-569",
    "section-improv-201-i201-578",
    "section-improv-201-i201-583",
@@ -474,9 +481,13 @@
    "section-improv-201-i201-586",
    "section-improv-201-i201-588",
    "section-improv-201-i201-592",
+   "section-improv-201-i201-595",
    "section-improv-201-ii201-013",
    "section-improv-201-ii201-018",
    "section-improv-201-ii201-019",
+   "section-improv-201-ii201-20",
+   "section-improv-201-ii201-21",
+   "section-improv-201-ii201-22",
    "section-improv-301-i301-352",
    "section-improv-301-i301-353",
    "section-improv-301-i301-354",
@@ -484,28 +495,35 @@
    "section-improv-301-i301-359",
    "section-improv-301-i301-365",
    "section-improv-301-i301-366",
+   "section-improv-301-i301-368",
+   "section-improv-301-i301-369",
    "section-improv-401-i401-236",
    "section-improv-401-i401-246",
    "section-improv-401-i401-247",
    "section-improv-401-i401-251",
+   "section-improv-401-i401-254",
+   "section-improv-401-i401-255",
    "section-improv-drop-in-idi-2",
    "section-intro-to-clown-with-corey-podell-clow-5",
    "section-intro-to-stand-up-comedy-isup-059",
    "section-intro-to-stand-up-comedy-isup-060",
    "section-intro-to-stand-up-comedy-isup-62",
    "section-musical-improv-101-m101-065",
+   "section-musical-improv-201-mi201-35",
    "section-sketch-101-s101-200",
    "section-sketch-101-s101-202",
    "section-sketch-101-s101-203",
    "section-sketch-101-s101-206",
+   "section-sketch-101-s101-207",
+   "section-sketch-101-s101-208",
    "section-sketch-201-s201-098",
    "section-sketch-201-s201-102",
    "section-sketch-201-s201-103",
    "section-sketch-301-s301-037",
    "section-tell-more-stories-you-love-to-tell-mstory-001"
   ],
-  "new_at": "2026-12-10T19:03:15.202946+00:00",
-  "updated": "2026-12-13T23:55:57.794281+00:00"
+  "new_at": "2026-12-13T23:58:00.213018+00:00",
+  "updated": "2026-12-13T23:58:00.213018+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -519,16 +537,18 @@
    "section-online-improv-101-oi101-092",
    "section-online-improv-201-oi201-050",
    "section-online-improv-201-oi201-051",
+   "section-online-improv-301-oi301-34",
    "section-online-pilot-writing-pwo-112",
    "section-online-pilot-writing-pwo-113",
    "section-online-pilot-writing-pwo-114",
    "section-online-pilot-writing-pwo-115",
    "section-online-sketch-101-os101-117",
    "section-online-sketch-101-os101-118",
+   "section-online-sketch-101-os101-120",
    "section-online-sketch-201-os201-036"
   ],
-  "new_at": "2026-12-10T19:03:15.202946+00:00",
-  "updated": "2026-12-13T23:55:57.794281+00:00"
+  "new_at": "2026-12-13T23:58:00.213018+00:00",
+  "updated": "2026-12-13T23:58:00.213018+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -566,13 +586,13 @@
    "wgis_la/1957"
   ],
   "new_at": "2026-12-13T18:01:38.881540+00:00",
-  "updated": "2026-12-13T23:55:58.510220+00:00"
+  "updated": "2026-12-13T23:58:02.505106+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-13T23:55:58.510220+00:00"
+  "updated": "2026-12-13T23:58:02.505106+00:00"
  }
 }
