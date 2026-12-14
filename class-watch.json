@@ -363,6 +363,7 @@
    "section-advanced-study-improv-commit-to-the-scene-asicts-001",
    "section-character-101-c101-086",
    "section-character-101-c101-90",
+   "section-destabilizer-modern-clown-dest-7",
    "section-disruptor-volume-1-intro-to-modern-clown-cdisr1-025",
    "section-improv-101-i101-1009",
    "section-improv-101-i101-1013",
@@ -433,8 +434,8 @@
    "section-writing-for-animated-television-atv-016",
    "section-writing-for-animated-television-atv-017"
   ],
-  "new_at": "2026-12-12T01:43:22.717993+00:00",
-  "updated": "2026-12-14T19:03:32.642303+00:00"
+  "new_at": "2026-12-14T19:05:34.975260+00:00",
+  "updated": "2026-12-14T19:05:34.975260+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -499,6 +500,7 @@
    "section-improv-401-i401-246",
    "section-improv-401-i401-247",
    "section-improv-401-i401-251",
+   "section-improv-401-i401-252",
    "section-improv-401-i401-254",
    "section-improv-401-i401-255",
    "section-improv-drop-in-idi-2",
@@ -506,6 +508,7 @@
    "section-intro-to-stand-up-comedy-isup-059",
    "section-intro-to-stand-up-comedy-isup-060",
    "section-intro-to-stand-up-comedy-isup-62",
+   "section-lyric-writing-for-comedy-lwfl-3",
    "section-musical-improv-101-m101-065",
    "section-musical-improv-201-mi201-35",
    "section-sketch-101-s101-200",
@@ -518,10 +521,11 @@
    "section-sketch-201-s201-102",
    "section-sketch-201-s201-103",
    "section-sketch-301-s301-037",
-   "section-tell-more-stories-you-love-to-tell-mstory-001"
+   "section-tell-more-stories-you-love-to-tell-mstory-001",
+   "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
-  "new_at": "2026-12-13T23:58:00.213018+00:00",
-  "updated": "2026-12-14T19:03:32.642303+00:00"
+  "new_at": "2026-12-14T19:05:34.975260+00:00",
+  "updated": "2026-12-14T19:05:34.975260+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -546,7 +550,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-13T23:58:00.213018+00:00",
-  "updated": "2026-12-14T19:03:32.642303+00:00"
+  "updated": "2026-12-14T19:05:34.975260+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -584,13 +588,13 @@
    "wgis_la/1965"
   ],
   "new_at": "2026-12-14T03:10:17.502608+00:00",
-  "updated": "2026-12-14T19:03:33.317413+00:00"
+  "updated": "2026-12-14T19:05:37.344687+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-14T19:03:33.317413+00:00"
+  "updated": "2026-12-14T19:05:37.344687+00:00"
  }
 }
