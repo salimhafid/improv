@@ -443,7 +443,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-15T17:25:04.508929+00:00"
+  "updated": "2026-12-15T17:27:08.000771+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -532,7 +532,7 @@
    "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-15T17:25:04.508929+00:00"
+  "updated": "2026-12-15T17:27:08.000771+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -540,6 +540,7 @@
    "section-creating-short-form-digital-comedy-ocsfdc-001",
    "section-creating-short-form-digital-comedy-ocsfdc-2",
    "section-first-impressions-firs-006",
+   "section-online-character-101-oc101-29",
    "section-online-commercial-auditioning-ca-31",
    "section-online-improv-101-oi101-090",
    "section-online-improv-101-oi101-091",
@@ -556,8 +557,8 @@
    "section-online-sketch-101-os101-120",
    "section-online-sketch-201-os201-036"
   ],
-  "new_at": "2026-12-13T23:58:00.213018+00:00",
-  "updated": "2026-12-15T17:25:04.508929+00:00"
+  "new_at": "2026-12-15T17:27:08.000771+00:00",
+  "updated": "2026-12-15T17:27:08.000771+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -595,13 +596,13 @@
    "wgis_la/1965"
   ],
   "new_at": "2026-12-14T03:10:17.502608+00:00",
-  "updated": "2026-12-15T17:25:05.468268+00:00"
+  "updated": "2026-12-15T17:27:09.751315+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-15T17:25:05.468268+00:00"
+  "updated": "2026-12-15T17:27:09.751315+00:00"
  }
 }
