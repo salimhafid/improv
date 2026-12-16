@@ -1,4 +1,8 @@
 {
+ "_failed_other_scans": {
+  "wgis_la": "2026-12-16T07:35:49.675013+00:00",
+  "wgis_ny": "2026-12-16T07:35:49.675031+00:00"
+ },
  "annoyance": {
   "ids": [
    "annoyance/ap1-mondays-with-jillian-mueller-t127",
@@ -442,7 +446,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-16T07:33:48.570277+00:00"
+  "updated": "2026-12-16T07:35:48.788277+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -531,7 +535,7 @@
    "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-16T07:33:48.570277+00:00"
+  "updated": "2026-12-16T07:35:48.788277+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -557,7 +561,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-15T17:27:08.000771+00:00",
-  "updated": "2026-12-16T07:33:48.570277+00:00"
+  "updated": "2026-12-16T07:35:48.788277+00:00"
  },
  "wgis_la": {
   "ids": [
