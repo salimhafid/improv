@@ -442,7 +442,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-16T20:16:52.818979+00:00"
+  "updated": "2026-12-16T20:18:54.231427+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -511,6 +511,7 @@
    "section-improv-401-i401-254",
    "section-improv-401-i401-255",
    "section-improv-drop-in-idi-2",
+   "section-intermediate-rep-camp-irc-6",
    "section-intro-to-clown-with-corey-podell-clow-5",
    "section-intro-to-stand-up-comedy-isup-059",
    "section-intro-to-stand-up-comedy-isup-060",
@@ -530,8 +531,8 @@
    "section-tell-more-stories-you-love-to-tell-mstory-001",
    "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
-  "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-16T20:16:52.818979+00:00"
+  "new_at": "2026-12-16T20:18:54.231427+00:00",
+  "updated": "2026-12-16T20:18:54.231427+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -557,7 +558,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-15T17:27:08.000771+00:00",
-  "updated": "2026-12-16T20:16:52.818979+00:00"
+  "updated": "2026-12-16T20:18:54.231427+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -595,13 +596,13 @@
    "wgis_la/1965"
   ],
   "new_at": "2026-12-14T03:10:17.502608+00:00",
-  "updated": "2026-12-16T20:16:53.667776+00:00"
+  "updated": "2026-12-16T20:18:55.764965+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-16T20:16:53.667776+00:00"
+  "updated": "2026-12-16T20:18:55.764965+00:00"
  }
 }
