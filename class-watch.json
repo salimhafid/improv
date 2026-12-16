@@ -374,7 +374,6 @@
    "section-character-101-c101-086",
    "section-character-101-c101-90",
    "section-destabilizer-modern-clown-dest-7",
-   "section-disruptor-volume-1-intro-to-modern-clown-cdisr1-025",
    "section-improv-101-i101-1009",
    "section-improv-101-i101-1013",
    "section-improv-101-i101-1015",
@@ -419,7 +418,6 @@
    "section-improv-301-i301-363",
    "section-improv-301-i301-370",
    "section-improv-301-i301-371",
-   "section-improv-401-i401-245",
    "section-improv-401-i401-248",
    "section-improv-401-i401-250",
    "section-improv-401-i401-257",
@@ -444,7 +442,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-16T06:01:48.467072+00:00"
+  "updated": "2026-12-16T06:03:49.945649+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -533,7 +531,7 @@
    "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-16T06:01:48.467072+00:00"
+  "updated": "2026-12-16T06:03:49.945649+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -559,7 +557,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-15T17:27:08.000771+00:00",
-  "updated": "2026-12-16T06:01:48.467072+00:00"
+  "updated": "2026-12-16T06:03:49.945649+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -597,13 +595,13 @@
    "wgis_la/1965"
   ],
   "new_at": "2026-12-14T03:10:17.502608+00:00",
-  "updated": "2026-12-16T06:01:49.334931+00:00"
+  "updated": "2026-12-16T06:03:50.923004+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-16T06:01:49.334931+00:00"
+  "updated": "2026-12-16T06:03:50.923004+00:00"
  }
 }
