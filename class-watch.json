@@ -47,7 +47,7 @@
    "annoyance/workshop-you-already-did-the-funny-thing-with-jeff-quintana"
   ],
   "new_at": "2026-12-15T09:02:20.928123+00:00",
-  "updated": "2026-12-15T09:02:20.928123+00:00"
+  "updated": "2026-12-16T05:04:02.776251+00:00"
  },
  "brooklyn_cc": {
   "ids": [
@@ -91,7 +91,6 @@
    "brooklyn_cc/19372",
    "brooklyn_cc/19410",
    "brooklyn_cc/19548",
-   "brooklyn_cc/19644",
    "brooklyn_cc/19645",
    "brooklyn_cc/20336",
    "brooklyn_cc/20352",
@@ -102,7 +101,7 @@
    "brooklyn_cc/20358"
   ],
   "new_at": "2026-12-15T09:02:20.928123+00:00",
-  "updated": "2026-12-15T09:02:20.928123+00:00"
+  "updated": "2026-12-16T05:04:02.776251+00:00"
  },
  "io_chicago": {
   "ids": [
@@ -162,10 +161,11 @@
    "io_chicago/teen-and-youth-io-ditch-days-feb-15th-2027",
    "io_chicago/teen-and-youth-io-ditch-days-may-31st-2027",
    "io_chicago/tv-pilot-presentation-online-class",
-   "io_chicago/winter-one-week-intensive-2026-ad48d354-728b-4a75-b29f-e84ea0e05901"
+   "io_chicago/winter-one-week-intensive-2026-ad48d354-728b-4a75-b29f-e84ea0e05901",
+   "io_chicago/workshop-playing-with-your-body-with-mike-geraghty"
   ],
-  "new_at": "2026-12-06T04:47:36.287951+00:00",
-  "updated": "2026-12-15T09:02:20.928123+00:00"
+  "new_at": "2026-12-16T05:04:02.776251+00:00",
+  "updated": "2026-12-16T05:04:02.776251+00:00"
  },
  "logan_square": {
   "ids": [
@@ -173,7 +173,7 @@
    "logan_square/smallprov-workshop-with-kennedy-baldwin"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-15T09:02:20.928123+00:00"
+  "updated": "2026-12-16T05:04:02.776251+00:00"
  },
  "magnet": {
   "ids": [
@@ -183,7 +183,6 @@
    "magnet/12041",
    "magnet/12042",
    "magnet/12043",
-   "magnet/12054",
    "magnet/12056",
    "magnet/12059",
    "magnet/12060",
@@ -227,10 +226,11 @@
    "magnet/12102",
    "magnet/12103",
    "magnet/12104",
-   "magnet/12105"
+   "magnet/12105",
+   "magnet/12106"
   ],
-  "new_at": "2026-12-15T09:02:20.928123+00:00",
-  "updated": "2026-12-15T09:02:20.928123+00:00"
+  "new_at": "2026-12-16T05:04:02.776251+00:00",
+  "updated": "2026-12-16T05:04:02.776251+00:00"
  },
  "second_city": {
   "ids": [
@@ -358,10 +358,11 @@
    "second_city/46978",
    "second_city/46980",
    "second_city/46982",
-   "second_city/46983"
+   "second_city/46983",
+   "second_city/46987"
   ],
-  "new_at": "2026-12-15T09:02:20.928123+00:00",
-  "updated": "2026-12-15T09:02:20.928123+00:00"
+  "new_at": "2026-12-16T05:04:02.776251+00:00",
+  "updated": "2026-12-16T05:04:02.776251+00:00"
  },
  "ucb_la": {
   "ids": [
@@ -443,7 +444,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-16T05:01:48.695807+00:00"
+  "updated": "2026-12-16T05:03:48.855488+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -532,7 +533,7 @@
    "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-16T05:01:48.695807+00:00"
+  "updated": "2026-12-16T05:03:48.855488+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -558,7 +559,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-15T17:27:08.000771+00:00",
-  "updated": "2026-12-16T05:01:48.695807+00:00"
+  "updated": "2026-12-16T05:03:48.855488+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -596,13 +597,13 @@
    "wgis_la/1965"
   ],
   "new_at": "2026-12-14T03:10:17.502608+00:00",
-  "updated": "2026-12-16T05:01:49.662934+00:00"
+  "updated": "2026-12-16T05:04:02.776251+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-16T05:01:49.662934+00:00"
+  "updated": "2026-12-16T05:04:02.776251+00:00"
  }
 }
