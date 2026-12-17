@@ -1,4 +1,8 @@
 {
+ "_failed_other_scans": {
+  "wgis_la": "2026-12-17T00:03:44.319838+00:00",
+  "wgis_ny": "2026-12-17T00:03:44.319851+00:00"
+ },
  "annoyance": {
   "ids": [
    "annoyance/ap1-mondays-with-jillian-mueller-t127",
