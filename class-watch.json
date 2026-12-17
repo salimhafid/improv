@@ -46,7 +46,7 @@
    "annoyance/workshop-drop-in-improv-classes"
   ],
   "new_at": "2026-12-15T09:02:20.928123+00:00",
-  "updated": "2026-12-17T01:06:02.039424+00:00"
+  "updated": "2026-12-17T21:07:03.451581+00:00"
  },
  "brooklyn_cc": {
   "ids": [
@@ -90,7 +90,6 @@
    "brooklyn_cc/19372",
    "brooklyn_cc/19410",
    "brooklyn_cc/19548",
-   "brooklyn_cc/19645",
    "brooklyn_cc/20336",
    "brooklyn_cc/20352",
    "brooklyn_cc/20353",
@@ -100,7 +99,7 @@
    "brooklyn_cc/20358"
   ],
   "new_at": "2026-12-15T09:02:20.928123+00:00",
-  "updated": "2026-12-17T01:06:02.039424+00:00"
+  "updated": "2026-12-17T21:07:03.451581+00:00"
  },
  "io_chicago": {
   "ids": [
@@ -164,7 +163,7 @@
    "io_chicago/workshop-playing-with-your-body-with-mike-geraghty"
   ],
   "new_at": "2026-12-16T05:04:02.776251+00:00",
-  "updated": "2026-12-17T01:06:02.039424+00:00"
+  "updated": "2026-12-17T21:07:03.451581+00:00"
  },
  "logan_square": {
   "ids": [
@@ -172,7 +171,7 @@
    "logan_square/smallprov-workshop-with-kennedy-baldwin"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-17T01:06:02.039424+00:00"
+  "updated": "2026-12-17T21:07:03.451581+00:00"
  },
  "magnet": {
   "ids": [
@@ -229,7 +228,7 @@
    "magnet/12106"
   ],
   "new_at": "2026-12-16T05:04:02.776251+00:00",
-  "updated": "2026-12-17T01:06:02.039424+00:00"
+  "updated": "2026-12-17T21:07:03.451581+00:00"
  },
  "second_city": {
   "ids": [
@@ -267,11 +266,9 @@
    "second_city/46722",
    "second_city/46724",
    "second_city/46779",
-   "second_city/46780",
    "second_city/46781",
    "second_city/46783",
    "second_city/46785",
-   "second_city/46787",
    "second_city/46790",
    "second_city/46796",
    "second_city/46799",
@@ -283,7 +280,6 @@
    "second_city/46815",
    "second_city/46816",
    "second_city/46817",
-   "second_city/46818",
    "second_city/46824",
    "second_city/46825",
    "second_city/46826",
@@ -358,10 +354,11 @@
    "second_city/46980",
    "second_city/46982",
    "second_city/46983",
-   "second_city/46987"
+   "second_city/46987",
+   "second_city/47007"
   ],
-  "new_at": "2026-12-16T05:04:02.776251+00:00",
-  "updated": "2026-12-17T01:06:02.039424+00:00"
+  "new_at": "2026-12-17T21:07:03.451581+00:00",
+  "updated": "2026-12-17T21:07:03.451581+00:00"
  },
  "ucb_la": {
   "ids": [
@@ -441,7 +438,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-17T21:04:51.394947+00:00"
+  "updated": "2026-12-17T21:06:51.238896+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -527,7 +524,7 @@
    "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
   "new_at": "2026-12-16T20:18:54.231427+00:00",
-  "updated": "2026-12-17T21:04:51.394947+00:00"
+  "updated": "2026-12-17T21:06:51.238896+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -553,7 +550,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-15T17:27:08.000771+00:00",
-  "updated": "2026-12-17T21:04:51.394947+00:00"
+  "updated": "2026-12-17T21:06:51.238896+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -591,13 +588,13 @@
    "wgis_la/1965"
   ],
   "new_at": "2026-12-14T03:10:17.502608+00:00",
-  "updated": "2026-12-17T21:04:52.115467+00:00"
+  "updated": "2026-12-17T21:07:03.451581+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-17T21:04:52.115467+00:00"
+  "updated": "2026-12-17T21:07:03.451581+00:00"
  }
 }
