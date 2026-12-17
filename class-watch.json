@@ -1,7 +1,7 @@
 {
  "_failed_other_scans": {
-  "wgis_la": "2026-12-17T01:03:43.434121+00:00",
-  "wgis_ny": "2026-12-17T01:03:43.434135+00:00"
+  "wgis_la": "2026-12-17T01:06:02.039420+00:00",
+  "wgis_ny": "2026-12-17T01:06:02.039408+00:00"
  },
  "annoyance": {
   "ids": [
@@ -47,11 +47,10 @@
    "annoyance/summer-intensive-part-2-june-14-18",
    "annoyance/summer-intensive-part-2-may-17-21",
    "annoyance/variety-alternative-comedy-saturdays-with-danny-wightkin-t127",
-   "annoyance/workshop-drop-in-improv-classes",
-   "annoyance/workshop-you-already-did-the-funny-thing-with-jeff-quintana"
+   "annoyance/workshop-drop-in-improv-classes"
   ],
   "new_at": "2026-12-15T09:02:20.928123+00:00",
-  "updated": "2026-12-16T05:04:02.776251+00:00"
+  "updated": "2026-12-17T01:06:02.039424+00:00"
  },
  "brooklyn_cc": {
   "ids": [
@@ -105,7 +104,7 @@
    "brooklyn_cc/20358"
   ],
   "new_at": "2026-12-15T09:02:20.928123+00:00",
-  "updated": "2026-12-16T05:04:02.776251+00:00"
+  "updated": "2026-12-17T01:06:02.039424+00:00"
  },
  "io_chicago": {
   "ids": [
@@ -169,7 +168,7 @@
    "io_chicago/workshop-playing-with-your-body-with-mike-geraghty"
   ],
   "new_at": "2026-12-16T05:04:02.776251+00:00",
-  "updated": "2026-12-16T05:04:02.776251+00:00"
+  "updated": "2026-12-17T01:06:02.039424+00:00"
  },
  "logan_square": {
   "ids": [
@@ -177,7 +176,7 @@
    "logan_square/smallprov-workshop-with-kennedy-baldwin"
   ],
   "new_at": "2026-11-30T08:38:14.679418+00:00",
-  "updated": "2026-12-16T05:04:02.776251+00:00"
+  "updated": "2026-12-17T01:06:02.039424+00:00"
  },
  "magnet": {
   "ids": [
@@ -234,7 +233,7 @@
    "magnet/12106"
   ],
   "new_at": "2026-12-16T05:04:02.776251+00:00",
-  "updated": "2026-12-16T05:04:02.776251+00:00"
+  "updated": "2026-12-17T01:06:02.039424+00:00"
  },
  "second_city": {
   "ids": [
@@ -366,7 +365,7 @@
    "second_city/46987"
   ],
   "new_at": "2026-12-16T05:04:02.776251+00:00",
-  "updated": "2026-12-16T05:04:02.776251+00:00"
+  "updated": "2026-12-17T01:06:02.039424+00:00"
  },
  "ucb_la": {
   "ids": [
