@@ -441,7 +441,7 @@
    "section-writing-for-animated-television-atv-017"
   ],
   "new_at": "2026-12-14T19:05:34.975260+00:00",
-  "updated": "2026-12-17T00:02:52.579732+00:00"
+  "updated": "2026-12-17T10:56:24.305796+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -459,7 +459,6 @@
    "section-character-201-c201-008",
    "section-clowning-for-improvisers-cfi-1",
    "section-generating-ideas-for-stand-up-comedy-going-from-nothing-to-somet-gifsu-2",
-   "section-improv-101-i101-1019",
    "section-improv-101-i101-1021",
    "section-improv-101-i101-1022",
    "section-improv-101-i101-1029",
@@ -529,7 +528,7 @@
    "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
   "new_at": "2026-12-16T20:18:54.231427+00:00",
-  "updated": "2026-12-17T00:02:52.579732+00:00"
+  "updated": "2026-12-17T10:56:24.305796+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -555,7 +554,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-15T17:27:08.000771+00:00",
-  "updated": "2026-12-17T00:02:52.579732+00:00"
+  "updated": "2026-12-17T10:56:24.305796+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -593,13 +592,13 @@
    "wgis_la/1965"
   ],
   "new_at": "2026-12-14T03:10:17.502608+00:00",
-  "updated": "2026-12-17T10:56:06.775014+00:00"
+  "updated": "2026-12-17T10:56:25.238703+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-17T10:56:06.775014+00:00"
+  "updated": "2026-12-17T10:56:25.238703+00:00"
  }
 }
