@@ -398,6 +398,7 @@
    "section-improv-101-i101-1039",
    "section-improv-101-i101-1049",
    "section-improv-101-i101-1050",
+   "section-improv-101-i101-1053",
    "section-improv-101-ii101-019",
    "section-improv-101-ii101-020",
    "section-improv-101-ii101-570",
@@ -430,6 +431,8 @@
    "section-improv-401-i401-250",
    "section-improv-401-i401-257",
    "section-improv-401-i401-258",
+   "section-improv-401-i401-260",
+   "section-improv-401-i401-261",
    "section-intermediate-standup-workshop-isw-1",
    "section-intro-to-improvised-hip-hop-intr-001",
    "section-intro-to-stand-up-comedy-isup-61",
@@ -443,6 +446,7 @@
    "section-sketch-101-s101-201",
    "section-sketch-101-s101-204",
    "section-sketch-101-s101-205",
+   "section-sketch-101-s101-209",
    "section-sketch-201-s201-099",
    "section-sketch-201-s201-100",
    "section-sketch-201-s201-101",
@@ -451,8 +455,8 @@
    "section-writing-for-animated-television-atv-016",
    "section-writing-for-animated-television-atv-017"
   ],
-  "new_at": "2026-12-19T00:27:04.140382+00:00",
-  "updated": "2026-12-19T03:55:25.678843+00:00"
+  "new_at": "2026-12-19T03:57:27.880052+00:00",
+  "updated": "2026-12-19T03:57:27.880052+00:00"
  },
  "ucb_ny": {
   "ids": [
@@ -546,7 +550,7 @@
    "section-write-to-shoot-writing-the-short-film-script-youll-actually-make-wts-4"
   ],
   "new_at": "2026-12-18T16:52:40.860843+00:00",
-  "updated": "2026-12-19T03:55:25.678843+00:00"
+  "updated": "2026-12-19T03:57:27.880052+00:00"
  },
  "ucb_online": {
   "ids": [
@@ -572,7 +576,7 @@
    "section-online-sketch-201-os201-036"
   ],
   "new_at": "2026-12-15T17:27:08.000771+00:00",
-  "updated": "2026-12-19T03:55:25.678843+00:00"
+  "updated": "2026-12-19T03:57:27.880052+00:00"
  },
  "wgis_la": {
   "ids": [
@@ -609,13 +613,13 @@
    "wgis_la/1965"
   ],
   "new_at": "2026-12-14T03:10:17.502608+00:00",
-  "updated": "2026-12-19T03:55:26.612104+00:00"
+  "updated": "2026-12-19T03:57:30.418879+00:00"
  },
  "wgis_ny": {
   "ids": [
    "wgis_ny/1925"
   ],
   "new_at": "2026-11-28T22:39:53.144240+00:00",
-  "updated": "2026-12-19T03:55:26.612104+00:00"
+  "updated": "2026-12-19T03:57:30.418879+00:00"
  }
 }
